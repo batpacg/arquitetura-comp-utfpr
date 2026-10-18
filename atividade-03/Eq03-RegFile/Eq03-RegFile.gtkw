@@ -1,62 +1,49 @@
 [*]
-[*] Eq03 - Banco de 16 Registradores de 20 bits
-[*] configuracao de visualizacao do GTKWave (valores em decimal)
+[*] GTKWave Analyzer v3.3.128 (w)1999-2026 BSI
+[*] Sun Sep 20 21:03:43 2026
 [*]
-[dumpfile] "Eq03-RegFile.ghw"
-[savefile] "Eq03-RegFile.gtkw"
+[dumpfile] "/home/batpacg/Git/arquitetura-comp-utfpr/guilherme/at3/Eq03-RegFile.ghw"
+[dumpfile_mtime] "Sun Sep 20 20:57:13 2026"
+[dumpfile_size] 6201
+[savefile] "/home/batpacg/Git/arquitetura-comp-utfpr/guilherme/at3/Eq03-RegFile.gtkw"
 [timestart] 0
-[size] 1600 900
-[pos] -1 -1
-*-16.000000 60000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[size] 1694 972
+[pos] -4 -2
+*-27.908669 1261000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] top.
 [treeopen] top.regfile_tb.
-[treeopen] top.regfile_tb.dut.
-[sst_width] 260
-[signals_width] 300
+[sst_width] 254
+[signals_width] 207
 [sst_expanded] 1
-[sst_vpaned_height] 300
-@200
--controle
+[sst_vpaned_height] 281
 @28
 [color] 3
-top.regfile_tb.s_clk
-@28
++{Reset} top.regfile_tb.uut.inrst
 [color] 3
-top.regfile_tb.s_rst
++{Clock} top.regfile_tb.uut.inclk
 @200
--escrita
-@28
-[color] 2
-top.regfile_tb.s_we3
+-Reg. Leitura 1
 @24
-[color] 2
-#{top.regfile_tb.s_a3[3:0]} top.regfile_tb.s_a3[3] top.regfile_tb.s_a3[2] top.regfile_tb.s_a3[1] top.regfile_tb.s_a3[0]
-@24
-[color] 2
-#{top.regfile_tb.s_wd3[19:0]} top.regfile_tb.s_wd3[19] top.regfile_tb.s_wd3[18] top.regfile_tb.s_wd3[17] top.regfile_tb.s_wd3[16] top.regfile_tb.s_wd3[15] top.regfile_tb.s_wd3[14] top.regfile_tb.s_wd3[13] top.regfile_tb.s_wd3[12] top.regfile_tb.s_wd3[11] top.regfile_tb.s_wd3[10] top.regfile_tb.s_wd3[9] top.regfile_tb.s_wd3[8] top.regfile_tb.s_wd3[7] top.regfile_tb.s_wd3[6] top.regfile_tb.s_wd3[5] top.regfile_tb.s_wd3[4] top.regfile_tb.s_wd3[3] top.regfile_tb.s_wd3[2] top.regfile_tb.s_wd3[1] top.regfile_tb.s_wd3[0]
+[color] 4
++{Endereço Entrada 1} #{top.regfile_tb.s_ina1[3:0]} top.regfile_tb.s_ina1[3] top.regfile_tb.s_ina1[2] top.regfile_tb.s_ina1[1] top.regfile_tb.s_ina1[0]
+[color] 4
++{Saída Entrada 1} #{top.regfile_tb.s_outrd1[19:0]} top.regfile_tb.s_outrd1[19] top.regfile_tb.s_outrd1[18] top.regfile_tb.s_outrd1[17] top.regfile_tb.s_outrd1[16] top.regfile_tb.s_outrd1[15] top.regfile_tb.s_outrd1[14] top.regfile_tb.s_outrd1[13] top.regfile_tb.s_outrd1[12] top.regfile_tb.s_outrd1[11] top.regfile_tb.s_outrd1[10] top.regfile_tb.s_outrd1[9] top.regfile_tb.s_outrd1[8] top.regfile_tb.s_outrd1[7] top.regfile_tb.s_outrd1[6] top.regfile_tb.s_outrd1[5] top.regfile_tb.s_outrd1[4] top.regfile_tb.s_outrd1[3] top.regfile_tb.s_outrd1[2] top.regfile_tb.s_outrd1[1] top.regfile_tb.s_outrd1[0]
 @200
--RAs armazenados
+-Reg. Leitura 2
 @24
 [color] 1
-#{top.regfile_tb.dut.gen_regs[9].regx.s_q[19:0]} top.regfile_tb.dut.gen_regs[9].regx.s_q[19] top.regfile_tb.dut.gen_regs[9].regx.s_q[18] top.regfile_tb.dut.gen_regs[9].regx.s_q[17] top.regfile_tb.dut.gen_regs[9].regx.s_q[16] top.regfile_tb.dut.gen_regs[9].regx.s_q[15] top.regfile_tb.dut.gen_regs[9].regx.s_q[14] top.regfile_tb.dut.gen_regs[9].regx.s_q[13] top.regfile_tb.dut.gen_regs[9].regx.s_q[12] top.regfile_tb.dut.gen_regs[9].regx.s_q[11] top.regfile_tb.dut.gen_regs[9].regx.s_q[10] top.regfile_tb.dut.gen_regs[9].regx.s_q[9] top.regfile_tb.dut.gen_regs[9].regx.s_q[8] top.regfile_tb.dut.gen_regs[9].regx.s_q[7] top.regfile_tb.dut.gen_regs[9].regx.s_q[6] top.regfile_tb.dut.gen_regs[9].regx.s_q[5] top.regfile_tb.dut.gen_regs[9].regx.s_q[4] top.regfile_tb.dut.gen_regs[9].regx.s_q[3] top.regfile_tb.dut.gen_regs[9].regx.s_q[2] top.regfile_tb.dut.gen_regs[9].regx.s_q[1] top.regfile_tb.dut.gen_regs[9].regx.s_q[0]
-@24
-[color] 7
-#{top.regfile_tb.dut.gen_regs[11].regx.s_q[19:0]} top.regfile_tb.dut.gen_regs[11].regx.s_q[19] top.regfile_tb.dut.gen_regs[11].regx.s_q[18] top.regfile_tb.dut.gen_regs[11].regx.s_q[17] top.regfile_tb.dut.gen_regs[11].regx.s_q[16] top.regfile_tb.dut.gen_regs[11].regx.s_q[15] top.regfile_tb.dut.gen_regs[11].regx.s_q[14] top.regfile_tb.dut.gen_regs[11].regx.s_q[13] top.regfile_tb.dut.gen_regs[11].regx.s_q[12] top.regfile_tb.dut.gen_regs[11].regx.s_q[11] top.regfile_tb.dut.gen_regs[11].regx.s_q[10] top.regfile_tb.dut.gen_regs[11].regx.s_q[9] top.regfile_tb.dut.gen_regs[11].regx.s_q[8] top.regfile_tb.dut.gen_regs[11].regx.s_q[7] top.regfile_tb.dut.gen_regs[11].regx.s_q[6] top.regfile_tb.dut.gen_regs[11].regx.s_q[5] top.regfile_tb.dut.gen_regs[11].regx.s_q[4] top.regfile_tb.dut.gen_regs[11].regx.s_q[3] top.regfile_tb.dut.gen_regs[11].regx.s_q[2] top.regfile_tb.dut.gen_regs[11].regx.s_q[1] top.regfile_tb.dut.gen_regs[11].regx.s_q[0]
++{Endereço Entrada 2} #{top.regfile_tb.s_ina2[3:0]} top.regfile_tb.s_ina2[3] top.regfile_tb.s_ina2[2] top.regfile_tb.s_ina2[1] top.regfile_tb.s_ina2[0]
+[color] 1
++{Saída Entrada 2} #{top.regfile_tb.s_outrd2[19:0]} top.regfile_tb.s_outrd2[19] top.regfile_tb.s_outrd2[18] top.regfile_tb.s_outrd2[17] top.regfile_tb.s_outrd2[16] top.regfile_tb.s_outrd2[15] top.regfile_tb.s_outrd2[14] top.regfile_tb.s_outrd2[13] top.regfile_tb.s_outrd2[12] top.regfile_tb.s_outrd2[11] top.regfile_tb.s_outrd2[10] top.regfile_tb.s_outrd2[9] top.regfile_tb.s_outrd2[8] top.regfile_tb.s_outrd2[7] top.regfile_tb.s_outrd2[6] top.regfile_tb.s_outrd2[5] top.regfile_tb.s_outrd2[4] top.regfile_tb.s_outrd2[3] top.regfile_tb.s_outrd2[2] top.regfile_tb.s_outrd2[1] top.regfile_tb.s_outrd2[0]
 @200
--leitura 1
+-Reg. Escrita
+@28
+[color] 2
++{Ativar Escrita} top.regfile_tb.uut.inwe3
 @24
-[color] 5
-#{top.regfile_tb.s_a1[3:0]} top.regfile_tb.s_a1[3] top.regfile_tb.s_a1[2] top.regfile_tb.s_a1[1] top.regfile_tb.s_a1[0]
-@24
-[color] 5
-#{top.regfile_tb.s_rd1[19:0]} top.regfile_tb.s_rd1[19] top.regfile_tb.s_rd1[18] top.regfile_tb.s_rd1[17] top.regfile_tb.s_rd1[16] top.regfile_tb.s_rd1[15] top.regfile_tb.s_rd1[14] top.regfile_tb.s_rd1[13] top.regfile_tb.s_rd1[12] top.regfile_tb.s_rd1[11] top.regfile_tb.s_rd1[10] top.regfile_tb.s_rd1[9] top.regfile_tb.s_rd1[8] top.regfile_tb.s_rd1[7] top.regfile_tb.s_rd1[6] top.regfile_tb.s_rd1[5] top.regfile_tb.s_rd1[4] top.regfile_tb.s_rd1[3] top.regfile_tb.s_rd1[2] top.regfile_tb.s_rd1[1] top.regfile_tb.s_rd1[0]
-@200
--leitura 2
-@24
-[color] 4
-#{top.regfile_tb.s_a2[3:0]} top.regfile_tb.s_a2[3] top.regfile_tb.s_a2[2] top.regfile_tb.s_a2[1] top.regfile_tb.s_a2[0]
-@24
-[color] 4
-#{top.regfile_tb.s_rd2[19:0]} top.regfile_tb.s_rd2[19] top.regfile_tb.s_rd2[18] top.regfile_tb.s_rd2[17] top.regfile_tb.s_rd2[16] top.regfile_tb.s_rd2[15] top.regfile_tb.s_rd2[14] top.regfile_tb.s_rd2[13] top.regfile_tb.s_rd2[12] top.regfile_tb.s_rd2[11] top.regfile_tb.s_rd2[10] top.regfile_tb.s_rd2[9] top.regfile_tb.s_rd2[8] top.regfile_tb.s_rd2[7] top.regfile_tb.s_rd2[6] top.regfile_tb.s_rd2[5] top.regfile_tb.s_rd2[4] top.regfile_tb.s_rd2[3] top.regfile_tb.s_rd2[2] top.regfile_tb.s_rd2[1] top.regfile_tb.s_rd2[0]
+[color] 2
++{Endereço Escrita} #{top.regfile_tb.s_ina3[3:0]} top.regfile_tb.s_ina3[3] top.regfile_tb.s_ina3[2] top.regfile_tb.s_ina3[1] top.regfile_tb.s_ina3[0]
+[color] 2
++{Valor a Escrever} #{top.regfile_tb.s_inwd3[19:0]} top.regfile_tb.s_inwd3[19] top.regfile_tb.s_inwd3[18] top.regfile_tb.s_inwd3[17] top.regfile_tb.s_inwd3[16] top.regfile_tb.s_inwd3[15] top.regfile_tb.s_inwd3[14] top.regfile_tb.s_inwd3[13] top.regfile_tb.s_inwd3[12] top.regfile_tb.s_inwd3[11] top.regfile_tb.s_inwd3[10] top.regfile_tb.s_inwd3[9] top.regfile_tb.s_inwd3[8] top.regfile_tb.s_inwd3[7] top.regfile_tb.s_inwd3[6] top.regfile_tb.s_inwd3[5] top.regfile_tb.s_inwd3[4] top.regfile_tb.s_inwd3[3] top.regfile_tb.s_inwd3[2] top.regfile_tb.s_inwd3[1] top.regfile_tb.s_inwd3[0]
 [pattern_trace] 1
 [pattern_trace] 0

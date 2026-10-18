@@ -1,93 +1,93 @@
 --
+-- Título       : Banco de registradores de 20 bits (estilo Mips)
+--
 -- Autor(es)[RA]: Guilherme Pacheco Batista[2404753]
 --                Ramon M. P. Mariano[2028905]
 --
--- Banco de 16 registradores de 20 bits, no estilo MIPS:
---   - leitura combinacional de dois registradores (RD1 e RD2);
---   - escrita sincrona em um registrador (WD3/A3), habilitada por WE3;
---   - registrador 0 vale sempre zero (nao e' instanciado, nem escrito).
---
--- Estrutura interna (mesma do bloco REGISTERS do MIPS X-Ray):
---
---   A3  --> [DECODER 4x16] --+--> s_regEn(1..15) --> chip select de cada Reg20
---   WE3 ------------------- /
---   WD3 --> barramento de escrita, comum a todos os Reg20
---   CLK --> clock de todos os Reg20
---   RST --> reset de todos os Reg20
---   s_regOut(0..15) --> [MUX 16x1 A1] --> RD1
---                   --> [MUX 16x1 A2] --> RD2
+-- https://stackoverflow.com/questions/19942067/writing-a-register-file-in-vhdl
+-- https://www.fpgatutorial.com/vhdl-types-and-conversions/
+-- https://stackoverflow.com/questions/62387433/best-way-to-port-map-to-multiple-entities
+-- https://vhdlwhiz.com/generate-statement/
 --
 
+-- library ieee;
+-- use ieee.std_logic_1164.all;
+--
+-- package types is
+--   type logic_vector_vector is array (natural range <>) of std_logic_vector(19 downto 0);
+-- end package;
+
 library ieee;
-use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
+use ieee.std_logic_1164.all;
+use work.types.all;
 
 entity RegFile is
   port(
-    CLK : in  std_logic;                      -- clock geral do processador
-    RST : in  std_logic;                      -- reset, zera todos os registradores
-    WE3 : in  std_logic;                      -- write enable da porta de escrita
-    A1  : in  std_logic_vector(3  downto 0);  -- selecao de leitura 1
-    A2  : in  std_logic_vector(3  downto 0);  -- selecao de leitura 2
-    A3  : in  std_logic_vector(3  downto 0);  -- selecao de escrita
-    WD3 : in  std_logic_vector(19 downto 0);  -- dado a ser escrito
-    RD1 : out std_logic_vector(19 downto 0);  -- dado lido do registrador A1
-    RD2 : out std_logic_vector(19 downto 0)   -- dado lido do registrador A2
+    inA1   : in std_logic_vector(3 downto 0);
+    inA2   : in std_logic_vector(3 downto 0);
+    inA3   : in std_logic_vector(3 downto 0);
+    inWD3  : in std_logic_vector(19 downto 0);
+    inWE3  : in std_logic;
+    inCLK  : in std_logic;
+    inRST  : in std_logic;
+    outRD1 : out std_logic_vector(19 downto 0);
+    outRD2 : out std_logic_vector(19 downto 0)
   );
-end RegFile;
+end entity;
 
 architecture Arch of RegFile is
-
-  type t_regBus is array (0 to 15) of std_logic_vector(19 downto 0);
-
-  signal s_regOut : t_regBus;                     -- saidas dos 16 registradores
-  signal s_regEn  : std_logic_vector(15 downto 0);-- chip select de cada registrador
-
   component Reg20 is
     port(
-      CLK : in  std_logic;
-      RST : in  std_logic;
-      EN  : in  std_logic;
-      D   : in  std_logic_vector(19 downto 0);
-      Q   : out std_logic_vector(19 downto 0)
+      inD   : in  std_logic_vector(19 downto 0);
+      inCLK : in  std_logic;
+      inRST : in  std_logic;
+      inWE  : in  std_logic;
+      outQ  : out std_logic_vector(19 downto 0)
     );
   end component;
-
-begin
-
-  -- ---------------------------------------------------------------------------
-  -- DECODER DE ESCRITA 4x16
-  -- Habilita um unico registrador por vez, e somente quando WE3 = '1'.
-  -- A posicao 0 fica sempre desabilitada: o registrador 0 e' constante.
-  -- ---------------------------------------------------------------------------
-  s_regEn(0) <= '0';
-
-  GEN_DECODER : for i in 1 to 15 generate
-    s_regEn(i) <= WE3 when (to_integer(unsigned(A3)) = i) else '0';
-  end generate GEN_DECODER;
-
-  -- ---------------------------------------------------------------------------
-  -- REGISTRADOR 0: valor fixo em zero (igual ao $zero do MIPS)
-  -- ---------------------------------------------------------------------------
-  s_regOut(0) <= (others => '0');
-
-  -- ---------------------------------------------------------------------------
-  -- REGISTRADORES 1 A 15: instancias do componente Reg20
-  -- ---------------------------------------------------------------------------
-  GEN_REGS : for i in 1 to 15 generate
-    REGx : Reg20 port map(
-      CLK => CLK,
-      RST => RST,
-      EN  => s_regEn(i),
-      D   => WD3,
-      Q   => s_regOut(i)
+  component Mux16 is
+    port(
+      inA  : in  logic_vector_vector(15 downto 0);
+      inS  : in  std_logic_vector(3 downto 0);
+      outX : out std_logic_vector(19 downto 0)
     );
-  end generate GEN_REGS;
+  end component;
+  component Dec16 is
+    port(
+      inA  : in  std_logic_vector(3  downto 0);
+      outX : out std_logic_vector(15 downto 0)
+    );
+  end component;
+  signal s_outDec   :    std_logic_vector(15 downto 0);
+  signal s_outAnd   :    std_logic_vector(15 downto 0);
+  signal s_outR     : logic_vector_vector(15 downto 0);
+begin
+  Dec : Dec16 port map(
+    inA  => inA3,
+    outX => s_outDec
+  );
+  s_outAnd <= s_outDec and (15 downto 0 => inWE3);
 
-  -- ---------------------------------------------------------------------------
-  -- MULTIPLEXADORES DE LEITURA 16x1 (combinacionais)
-  -- ---------------------------------------------------------------------------
-  RD1 <= s_regOut(to_integer(unsigned(A1)));
-  RD2 <= s_regOut(to_integer(unsigned(A2)));
+  s_outR(0) <= (others => '0');
+  Gen_Regs : for idx in 1 to 15 generate
+    Reg : Reg20 port map(
+      inD   => inWD3,
+      inCLK => inCLK,
+      inRST => inRST,
+      inWE  => s_outAnd(idx),
+      outQ  => s_outR(idx)
+    );
+  end generate;
 
+  Mux1 : Mux16 port map(
+    inA  => s_outR,
+    inS  => inA1,
+    outX => outRD1
+  );
+  Mux2 : Mux16 port map(
+    inA  => s_outR,
+    inS  => inA2,
+    outX => outRD2
+  );
 end Arch;

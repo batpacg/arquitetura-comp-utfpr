@@ -1,46 +1,34 @@
 --
+-- Título       : Registrador de 20 bits
+--
 -- Autor(es)[RA]: Guilherme Pacheco Batista[2404753]
 --                Ramon M. P. Mariano[2028905]
---
--- Registrador de 20 bits com clock enable e reset assincrono.
--- Bloco basico do banco de registradores (Eq03-RegFile.vhd).
---
--- Correlacao com o diagrama do MIPS X-Ray:
---   CLK -> clock geral do processador
---   RST -> reset (zera o registrador)
---   EN  -> chip select vindo do decoder de escrita (WE3 + A3)
---   D   -> barramento de escrita (WD3)
---   Q   -> saida permanente do registrador, vai para os dois mux de leitura
 --
 
 library ieee;
 use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 entity Reg20 is
   port(
-    CLK : in  std_logic;                      -- clock geral
-    RST : in  std_logic;                      -- reset assincrono, ativo alto
-    EN  : in  std_logic;                      -- chip select / clock enable
-    D   : in  std_logic_vector(19 downto 0);  -- dado de entrada
-    Q   : out std_logic_vector(19 downto 0)   -- dado armazenado
+    inD   : in  std_logic_vector(19 downto 0);
+    inCLK : in  std_logic;
+    inRST : in  std_logic;
+    inWE  : in  std_logic;
+    outQ  : out std_logic_vector(19 downto 0)
   );
-end Reg20;
+end entity;
 
 architecture Arch of Reg20 is
-  signal s_Q : std_logic_vector(19 downto 0);
 begin
-
-  process(CLK, RST)
+  process (inCLK, inRST)
   begin
-    if RST = '1' then
-      s_Q <= (others => '0');
-    elsif rising_edge(CLK) then
-      if EN = '1' then
-        s_Q <= D;
+    if inRST = '1' then
+      outQ <= (others => '0');
+    elsif rising_edge(inCLK) then
+      if inWE = '1' then
+        outQ <= inD;
       end if;
     end if;
   end process;
-
-  Q <= s_Q;
-
 end Arch;
