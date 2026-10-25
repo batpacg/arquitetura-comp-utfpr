@@ -121,6 +121,54 @@ pelas duas portas. A conferência é feita pela forma de onda, no GTKWave.
 A versão desta pasta vem de [guilherme/at3](guilherme/at3), que é a fonte de
 verdade do lab 3. Aqui os arquivos só recebem os nomes que o enunciado pede.
 
+### Atividade 5 — ROM + PC + UC
+
+Caminho de busca de instruções, em [atividade-5/Eq03-ROM_PC_UC](atividade-5/Eq03-ROM_PC_UC):
+a ROM de programa, o contador de programa e a unidade de controle.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `Eq03-Rom.vhd` | ROM de 128 endereços de 12 bits, com o programa gravado |
+| `Eq03-ProgramCounter.vhd` | PC de 8 bits, que incrementa ou carrega o destino |
+| `Eq03-MaqEstados.vhd` | unidade de controle: busca, decodifica e executa |
+| `Eq03-ROM_PC_UC.vhd` | o conjunto, ligando os três blocos |
+| `Eq03-ROM_PC_UC_tb.vhd` | testbench, só com clock e reset |
+| `Eq03-makeROM_PC_UC.bat` | script de construção |
+| `Eq03-ROM_PC_UC.ghw` / `.gtkw` | simulação e configuração de visualização |
+
+Formato da instrução, de 12 bits: os 4 bits de cima são o opcode (`0` para NOP
+e `1` para JMP) e os 8 de baixo são o argumento, que nos saltos é o endereço de
+destino. O PC tem 8 bits para casar com o `RAMDisp` da FPGA, que recebe 20 bits:
+8 de endereço e 12 de instrução.
+
+Cada instrução leva três ciclos de clock, um por estado. O programa gravado é um
+laço infinito com dois saltos: alguns NOPs, `JMP 64` no endereço 3, mais alguns
+NOPs e `JMP 0` no endereço 67. Assim dá para ver na forma de onda que o destino
+do salto está sendo decodificado certo.
+
+### Atividade 5.1 — ROM + PC + UC na FPGA
+
+O mesmo circuito gravado na DE10-Lite, em
+[atividade-5.1/Eq03-FPGA5](atividade-5.1/Eq03-FPGA5), partindo do projeto
+exemplo 2. O bloco roda na cadência do clock dividido e escreve no endereço 127
+do `RAMDisp`, que é o endereço mapeado nos displays.
+
+| Placa | Função |
+|---|---|
+| HEX5.HEX4 | PC em decimal |
+| HEX2.HEX1.HEX0 | instrução em hexadecimal |
+| LED7..LED0 | PC em binário |
+| LED9..LED8 | estado da UC (00 busca, 01 decodifica, 10 executa) |
+| KEY0 | reset |
+| SW9 / SW8 | halt / turbo |
+
+O `RAMDisp.vhd` é a versão 3.2 do professor, com dois ajustes na parte
+assíncrona sem os quais o Quartus não compila: `D2h` recebia 7 bits num sinal de
+4, e a tabela BCD era indexada com os 20 bits do dado. Os dois estão marcados
+com `-- Equipe 3` no arquivo. No `MikroP.vhd`, a interface do `RAMDisp` passou
+para 20 bits e o dado escrito é a instrução nos bits 19 a 8 e o PC nos bits 7 a
+0.
+
 ## Como simular (GHDL e GTKWave)
 
 Cada pasta de simulação traz um `makefile` e um `.bat` equivalente. Pela linha de
