@@ -12,8 +12,8 @@ use ieee.numeric_std.all;
 entity Reg20 is
   port(
     inD   : in  std_logic_vector(19 downto 0);
-    inCLK : in  std_logic;
-    inRST : in  std_logic;
+    inClk : in  std_logic;
+    inRst : in  std_logic;
     inWE  : in  std_logic;
     outQ  : out std_logic_vector(19 downto 0)
   );

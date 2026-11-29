@@ -213,3 +213,7 @@ saídas fixas (LEDs apagados, segmentos que nunca acendem) e a falta do arquivo
 Cada atividade é entregue num `.zip` com os fontes VHDL, o testbench, o `.ghw` da
 simulação, o `config.gtkw`, a captura de tela do GTKWave e o diagrama do circuito
 desenhado à mão.
+
+## REFS
+
+- https://www.fpgatutorial.com/how-to-write-a-basic-testbench-using-vhdl/

@@ -1,0 +1,35 @@
+v 4
+file . "Eq03-RegFile.vhd" "09bcfd17c4f29263410f53e778ffea61bd3e6620" "20261129212822.016":
+  entity regfile at 8( 177) + 0 on 460;
+  architecture arch of regfile at 27( 715) + 0 on 461;
+file . "Eq03-Mux16.vhd" "9dc63215ed41674672197eafb5afa77602c51b90" "20261129212822.011":
+  package types at 8( 149) + 0 on 455;
+  entity mux16 at 15( 313) + 0 on 456;
+  architecture arch of mux16 at 28( 584) + 0 on 457;
+file . "Eq03-Mux2.vhd" "bfcd7f6242d6f446662d8bdb520ed4ba892323ec" "20261129212822.007":
+  entity mux2 at 8( 148) + 0 on 451;
+  architecture arch of mux2 at 20( 396) + 0 on 452;
+file . "Eq03-Calc.vhd" "04f483381df0a21a2e5db6f3dcf0c89a90b347a0" "20261129204944.381":
+  entity calc at 7( 162) + 0 on 443;
+  architecture arch of calc at 25( 628) + 0 on 444;
+file . "Eq03-ControlUnit.vhd" "9aefd568891b16a07974241998f5e5fb6890f2fa" "20261129212822.019":
+  entity controlunit at 7( 157) + 0 on 462;
+  architecture arch of controlunit at 27( 691) + 0 on 463;
+file . "Eq03-Rom.vhd" "975f592f7a2cbf550e8ce92a455f42f5561f725e" "20261129212822.002":
+  entity rom at 9( 226) + 0 on 447;
+  architecture arch of rom at 20( 433) + 0 on 448;
+file . "Eq03-Ula.vhd" "81c513099c50f5ec561afd2e588426221e50f3a6" "20261129212822.005":
+  entity ula at 7( 141) + 0 on 449;
+  architecture arch of ula at 22( 532) + 0 on 450;
+file . "Eq03-ProgramCounter.vhd" "862872bf936c789ec948a8566d4b751819ec54e3" "20261129212822.022":
+  entity programcounter at 7( 158) + 0 on 464;
+  architecture arch of programcounter at 22( 502) + 0 on 465;
+file . "Eq03-Calc_tb.vhd" "4f5724ad050f242b004468123b11873f6f668226" "20261129204944.384":
+  entity calc_tb at 7( 176) + 0 on 445;
+  architecture test of calc_tb at 14( 277) + 0 on 446;
+file . "Eq03-Dec16.vhd" "b157fed422b98dead06ad424293f71b80912ca4f" "20261129212822.009":
+  entity dec16 at 8( 143) + 0 on 453;
+  architecture arch of dec16 at 18( 320) + 0 on 454;
+file . "Eq03-Reg20.vhd" "195f6621388e8450d4c5204eb7845e1d0db0ff93" "20261129212822.014":
+  entity reg20 at 8( 152) + 0 on 458;
+  architecture arch of reg20 at 22( 443) + 0 on 459;

@@ -1,0 +1,38 @@
+[*]
+[*] Equipe 3 - ROM + PC + UC
+[*] configuracao de visualizacao do GTKWave
+[*]
+[dumpfile] "Eq03-ROM_PC_UC.ghw"
+[savefile] "Eq03-ROM_PC_UC.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[treeopen] top.
+[treeopen] top.rom_pc_uc_tb.
+[treeopen] top.rom_pc_uc_tb.uut.
+[sst_width] 260
+[signals_width] 300
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@200
+-Clock/Reset
+@28
+[color] 3
++{CLK} top.rom_pc_uc_tb.s_inclk
+[color] 3
++{RST} top.rom_pc_uc_tb.s_inrst
+@200
+-Unidade de Controle
+@24
+[color] 2
++{ESTADO 0=BUSCA 1=DECODIFICA 2=EXECUTA} #{top.rom_pc_uc_tb.s_outestado[1:0]} top.rom_pc_uc_tb.s_outestado[1] top.rom_pc_uc_tb.s_outestado[0]
+@200
+-Programa
+@24
+[color] 1
++{PC} #{top.rom_pc_uc_tb.s_outpc[7:0]} top.rom_pc_uc_tb.s_outpc[7] top.rom_pc_uc_tb.s_outpc[6] top.rom_pc_uc_tb.s_outpc[5] top.rom_pc_uc_tb.s_outpc[4] top.rom_pc_uc_tb.s_outpc[3] top.rom_pc_uc_tb.s_outpc[2] top.rom_pc_uc_tb.s_outpc[1] top.rom_pc_uc_tb.s_outpc[0]
+@22
+[color] 5
++{INSTR} #{top.rom_pc_uc_tb.s_outinstr[11:0]} top.rom_pc_uc_tb.s_outinstr[11] top.rom_pc_uc_tb.s_outinstr[10] top.rom_pc_uc_tb.s_outinstr[9] top.rom_pc_uc_tb.s_outinstr[8] top.rom_pc_uc_tb.s_outinstr[7] top.rom_pc_uc_tb.s_outinstr[6] top.rom_pc_uc_tb.s_outinstr[5] top.rom_pc_uc_tb.s_outinstr[4] top.rom_pc_uc_tb.s_outinstr[3] top.rom_pc_uc_tb.s_outinstr[2] top.rom_pc_uc_tb.s_outinstr[1] top.rom_pc_uc_tb.s_outinstr[0]
+[pattern_trace] 1
+[pattern_trace] 0

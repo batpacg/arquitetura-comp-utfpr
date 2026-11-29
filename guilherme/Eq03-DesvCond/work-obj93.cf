@@ -1,0 +1,38 @@
+v 4
+file . "Eq03-DesvCond_tb.vhd" "b3907783955fff38568e665512e959e8b68ba196" "20261129201943.488":
+  entity desvcond_tb at 28( 1131) + 0 on 34;
+  architecture test of desvcond_tb at 38( 1278) + 0 on 35;
+file . "Eq03-UC.vhd" "a3a95756ff1ba64f0c04c87bf609257317841a82" "20261129201943.482":
+  entity uc at 30( 1322) + 0 on 30;
+  architecture arch of uc at 53( 2443) + 0 on 31;
+file . "Eq03-ProgramCounter.vhd" "5e71b87a9ed66555c8d963a9c3e908c056e2a3a0" "20261129201943.477":
+  entity programcounter at 27( 1145) + 0 on 26;
+  architecture arch of programcounter at 44( 1872) + 0 on 27;
+file . "Eq03-ULA.vhd" "84ebecf3225c664ca45b449fad8c0be0f3ac567c" "20261129201943.472":
+  entity ula at 23( 720) + 0 on 22;
+  architecture arch of ula at 38( 1111) + 0 on 23;
+file . "Eq03-Reg20.vhd" "98a0ed83224c57bd8e0a67b0bd691876f5cfd0dd" "20261129201943.466":
+  entity reg20 at 8( 159) + 0 on 18;
+  architecture arch of reg20 at 22( 459) + 0 on 19;
+file . "Eq03-Mux16.vhd" "23cb71fc18e0d54282b7a794a20fae913a2fb34f" "20261129201943.462":
+  entity mux16 at 17( 434) + 0 on 14;
+  architecture arch of mux16 at 30( 718) + 0 on 15;
+file . "Eq03-Dec16.vhd" "9bf3cc3cc822c616c5ed95db892dd771377782cb" "20261129201943.459":
+  package types at 8( 150) + 0 on 11;
+  entity dec16 at 15( 321) + 0 on 12;
+  architecture arch of dec16 at 27( 556) + 0 on 13;
+file . "Eq03-Mux2.vhd" "ccc91e4037e5adc1fc00b2e64916234e9c7332aa" "20261129201943.464":
+  entity mux2 at 8( 155) + 0 on 16;
+  architecture arch of mux2 at 20( 415) + 0 on 17;
+file . "Eq03-RegFile.vhd" "36e96c3d035cf8d9f6783f84efb3e8a8ff520692" "20261129201943.469":
+  entity regfile at 25( 938) + 0 on 20;
+  architecture arch of regfile at 52( 1814) + 0 on 21;
+file . "Eq03-Rom.vhd" "8835883bcf5ce2ddeebb595f22efca6a0a7f5ac0" "20261129201943.474":
+  entity rom at 81( 3954) + 0 on 24;
+  architecture arch of rom at 95( 4301) + 0 on 25;
+file . "Eq03-FlagsReg.vhd" "a283d8f4f20b76892357d9664af9250fa484caa6" "20261129201943.479":
+  entity flagsreg at 19( 711) + 0 on 28;
+  architecture arch of flagsreg at 34( 1200) + 0 on 29;
+file . "Eq03-DesvCond.vhd" "f69b0ad385274095fbe3ccf4227e0bdd6cb33e2b" "20261129201943.485":
+  entity desvcond at 37( 1673) + 0 on 32;
+  architecture arch of desvcond at 67( 3130) + 0 on 33;

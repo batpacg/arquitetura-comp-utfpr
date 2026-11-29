@@ -1,0 +1,205 @@
+===============================================================================
+ Equipe 3 - ISA v2 da Calculadora Programavel (laboratorio 7)
+ Autor(es)[RA]: Guilherme Pacheco Batista [2404753]
+                Ramon M. P. Mariano       [2028905]
+===============================================================================
+
+ O QUE MUDOU DA v1 (lab 6) PARA A v2 (lab 7)
+-------------------------------------------------------------------------------
+ 1. Entrou o desvio condicional relativo, opcode BR (101), com um campo de
+    condicao de 2 bits e um offset de 7 bits com sinal.
+ 2. Entrou um registrador de flags: as instrucoes aritmeticas guardam o Z e o
+    LT da ULA, e o BR testa essas flags guardadas. E' o caminho citado no
+    enunciado do lab 7 para as ISAs do tipo CISC e ARM, e e' o que permite
+    comparar dois registradores quaisquer sem gastar bits da instrucao.
+ 3. Saiu a instrucao DIV (registrador com registrador), que ocupava o opcode
+    101 na v1 e nao era usada por nenhum programa. A DIVI (divisao por
+    constante) continua. Era o unico opcode livre para o desvio, ja' que os
+    oito estavam ocupados.
+ 4. O PC passou a ter tres modos: incrementar, carregar (salto absoluto) e
+    somar o offset (salto relativo).
+
+ O resto da v1 esta' igual: instrucao de 12 bits, ROM de 128 posicoes, dados
+ de 20 bits, 8 registradores enderecaveis (R0 a R7) num banco fisico de 16, e
+ R0 valendo sempre zero.
+
+1. CARACTERISTICAS GERAIS
+-------------------------------------------------------------------------------
+ Largura da instrucao .......... 12 bits
+ Memoria de programa (ROM) ..... 128 posicoes de 12 bits (enderecos 0 a 127)
+ Largura dos dados ............. 20 bits (ULA e banco de registradores)
+ Program Counter ............... 8 bits (7 chegam na ROM)
+ Registradores enderecaveis .... 8 (R0 a R7), num banco fisico de 16 x 20 bits
+ R0 ............................ vale sempre zero, como o $zero do MIPS
+ Registrador de flags .......... Z (resultado zero) e LT (A < B, sem sinal)
+ Ciclo de instrucao ............ 3 estados (busca, decodifica, executa)
+
+2. FORMATOS DE INSTRUCAO
+-------------------------------------------------------------------------------
+ Tipo R (opera dois registradores)
+
+     11 10 9 | 8 7 6 | 5 4 3 | 2 1 0
+     opcode  |  rd   |  rs   |  rt
+       3 bits  3 bits  3 bits  3 bits
+
+     rd <- rs (operacao) rt
+
+ Tipo I (opera um registrador e uma constante)
+
+     11 10 9 | 8 7 6 | 5 4 3 | 2 1 0
+     opcode  |  rd   |  rs   |  imediato
+       3 bits  3 bits  3 bits  3 bits
+
+     rd <- rs (operacao) imediato        imediato sem sinal, de 0 a 7
+
+ Tipo B (desvio condicional relativo)   << NOVO NA v2 >>
+
+     11 10 9 | 8 7  | 6 5 4 3 2 1 0
+     opcode  | cond |     offset
+       3 bits  2 bits     7 bits com sinal
+
+     se a condicao for verdadeira:  PC <- PC + 1 + offset
+     se for falsa:                  PC <- PC + 1
+
+     O offset conta a partir da instrucao seguinte, como no MIPS (la' e'
+     PC+4+offset, aqui PC+1+offset). Com 7 bits com sinal, o alcance vai de
+     -64 a +63 instrucoes, o que cobre a ROM inteira a partir do meio dela.
+
+ Tipo J (salto absoluto)
+
+     11 10 9 | 8 7 6 5 4 3 2 1 0
+     opcode  |     endereco
+       3 bits       9 bits
+
+     PC <- endereco                      dos 9 bits, 7 chegam na ROM (0 a 127)
+
+3. OPCODES
+-------------------------------------------------------------------------------
+ opcode | mnemonico | formato | operacao                      | ULA
+ -------+-----------+---------+-------------------------------+-------------
+  000   | NOP       |    -    | nada acontece                 |   -
+  001   | ADDI      |    I    | rd <- rs + imediato           | soma   (000)
+  010   | ADD       |    R    | rd <- rs + rt                 | soma   (000)
+  011   | SUB       |    R    | rd <- rs - rt                 | sub    (001)
+  100   | SUBI      |    I    | rd <- rs - imediato           | sub    (001)
+  101   | BR        |    B    | desvio condicional relativo   |   -
+  110   | DIVI      |    I    | rd <- rs / imediato           | div    (100)
+  111   | JMP       |    J    | PC <- endereco                |   -
+
+ Escrevem em rd e atualizam as flags: ADDI, ADD, SUB, SUBI e DIVI.
+ Nao escrevem e nao mexem nas flags: NOP, BR e JMP.
+
+ Pseudo-instrucoes:
+
+   MOV  rd, rs       ->  ADD  rd, rs, R0     rd <- rs + 0
+   LI   rd, imediato ->  ADDI rd, R0, imed   rd <- 0 + imediato
+   CMP  rs, rt       ->  SUB  R6, rs, rt     so' interessa o efeito nas flags
+
+4. CONDICOES DO DESVIO (campo cond)
+-------------------------------------------------------------------------------
+ cond | mnemonico | desvia quando            | flag usada
+ -----+-----------+--------------------------+----------------------------
+  00  | BR EQ     | a comparacao deu igual   | Z = '1'
+  01  | BR NE     | deu diferente            | Z = '0'
+  10  | BR LT     | A menor que B            | LT = '1'
+  11  | BR GE     | A maior ou igual a B     | LT = '0'
+
+ As flags sao as da ULA do lab 2, que e' o que o enunciado pede implementar:
+ Z e LT. Elas valem a partir da ultima instrucao aritmetica executada, entao
+ a comparacao e' escrita como uma subtracao logo antes do desvio:
+
+     SUB R6, R2, R1     -- compara R2 com R1: Z = (R2 = R1), LT = (R2 < R1)
+     BR  LT, +4         -- desvia se R2 < R1
+
+ A comparacao e' sem sinal, como o enunciado permite.
+
+5. OPERACOES DA ULA (campo inOP, 3 bits)
+-------------------------------------------------------------------------------
+   000  soma            A + B
+   001  subtracao       A - B
+   010  multiplicacao   A * B      (do laboratorio 2, nao usada nesta ISA)
+   011  xor             A xor B    (do laboratorio 2, nao usada nesta ISA)
+   100  divisao         A / B      (acrescentada no laboratorio 6)
+
+ Flags geradas pela ULA, em qualquer operacao:
+   Z  = '1' quando o resultado e' zero
+   LT = '1' quando a entrada A e' menor que a entrada B (sem sinal)
+
+6. SINAIS GERADOS PELA UNIDADE DE CONTROLE
+-------------------------------------------------------------------------------
+ estado      00 busca, 01 decodifica, 10 executa
+ INC         soma 1 no PC               executa, e nao e' JMP nem desvio tomado
+ JMP         carrega o endereco no PC   executa, e opcode igual a JMP
+ REL         soma 1 + offset no PC      executa, opcode BR e condicao verdadeira
+ WE3         escreve em rd              executa, e instrucao aritmetica
+ WFLAG       guarda as flags da ULA     executa, e instrucao aritmetica
+ SELI        entrada B da ULA e' o imediato    opcode ADDI, SUBI ou DIVI
+ OP          operacao da ULA            conforme a tabela do item 3
+
+7. PROGRAMA 0 - MULTIPLICACAO POR SOFTWARE (5 x 7 = 35)
+-------------------------------------------------------------------------------
+ Corresponde ao exemplo em MIPS do enunciado, sem jal e jr (como se a rotina
+ fosse inline). R4 diz quantas vezes somar, R5 e' a parcela, R3 e' o contador,
+ R2 acumula o resultado, R1 guarda a soma da volta anterior e R6 e' o
+ temporario das comparacoes.
+
+ end. | binario           | hexa | assembly            | efeito
+ -----+-------------------+------+---------------------+---------------------
+   0  | 001_100_000_101   | 305h | ADDI R4, R0, 5      | R4 <- 5
+   1  | 001_101_000_111   | 347h | ADDI R5, R0, 7      | R5 <- 7
+   2  | 001_011_000_000   | 2C0h | ADDI R3, R0, 0      | i  <- 0
+   3  | 001_010_000_000   | 280h | ADDI R2, R0, 0      | r  <- 0
+   4  | 001_011_011_001   | 2D9h | ADDI R3, R3, 1      | again: i <- i + 1
+   5  | 010_001_010_000   | 450h | ADD  R1, R2, R0     | s  <- r
+   6  | 010_010_010_101   | 495h | ADD  R2, R2, R5     | r  <- r + R5
+   7  | 011_110_010_001   | 791h | SUB  R6, R2, R1     | flags: LT = (r < s)
+   8  | 101_10_0000100    | B04h | BR   LT, +4         | se estourou, vai p/ 13
+   9  | 011_110_011_100   | 79Ch | SUB  R6, R3, R4     | flags: Z = (i = R4)
+  10  | 101_01_1111001    | AF9h | BR   NE, -7         | se i /= R4, volta p/ 4
+  11  | 111_000001011     | E0Bh | JMP  11             | fim normal, laco inf.
+  12  | 000_000_000_000   | 000h | NOP                 |
+  13  | 111_000001101     | E0Dh | JMP  13             | fim por overflow
+
+ Conferencia dos saltos relativos:
+   endereco  8: 8 + 1 + 4  = 13  (laco de overflow)
+   endereco 10: 10 + 1 - 7 = 4   (volta para again)
+
+ Valores a cada volta: R3 = 1, 2, 3, 4, 5 e R2 = 7, 14, 21, 28, 35.
+ Ao fim R2 = 35 e o PC fica parado no endereco 11.
+
+8. PROGRAMA 1 - DEMONSTRACAO DO OVERFLOW POR SOFTWARE
+-------------------------------------------------------------------------------
+ Mesma rotina, com a parcela R5 valendo 2^19 = 524288. Como o imediato so' vai
+ ate' 7, R5 e' montado dobrando o valor 19 vezes (ADD R5, R5, R5).
+
+ Na primeira volta r = 524288. Na segunda, r + R5 = 1048576 nao cabe nos 20
+ bits e volta para zero: r fica menor que a soma anterior, a flag LT acende, o
+ BR LT e' tomado e o programa para no laco de overflow, no endereco 32.
+
+ end. | assembly            | efeito
+ -----+---------------------+------------------------------------------------
+   0  | ADDI R5, R0, 1      | R5 <- 1
+  1-19| ADD  R5, R5, R5     | 19 vezes: R5 <- 2^19 = 524288
+  20  | ADDI R4, R0, 7      | R4 <- 7
+  21  | ADDI R3, R0, 0      | i <- 0
+  22  | ADDI R2, R0, 0      | r <- 0
+  23  | ADDI R3, R3, 1      | again: i <- i + 1
+  24  | ADD  R1, R2, R0     | s <- r
+  25  | ADD  R2, R2, R5     | r <- r + R5
+  26  | SUB  R6, R2, R1     | flags: LT = (r < s)
+  27  | BR   LT, +4         | na 2a volta o desvio e' tomado, vai para 32
+  28  | SUB  R6, R3, R4     | flags: Z = (i = R4)
+  29  | BR   NE, -7         | se i /= R4, volta para 23
+  30  | JMP  30             | fim normal, laco infinito
+  32  | JMP  32             | fim por overflow, laco infinito
+
+9. LIMITES DESTA VERSAO
+-------------------------------------------------------------------------------
+ - imediato de 3 bits, constantes de 0 a 7; valores maiores precisam ser
+   montados com somas, como no programa 1;
+ - 8 registradores enderecaveis, R0 a R7;
+ - comparacoes sem sinal, usando as flags Z e LT da ULA do lab 2;
+ - os 8 opcodes estao todos usados; instrucoes novas (acesso a memoria,
+   chamada de sub-rotina) vao exigir outra codificacao;
+ - nao ha' chamada nem retorno de sub-rotina, entao os programas terminam em
+   laco infinito, como o enunciado pede.

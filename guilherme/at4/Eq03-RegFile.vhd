@@ -24,15 +24,15 @@ use work.types.all;
 
 entity RegFile is
   port(
-    inA1   : in std_logic_vector(3 downto 0);
-    inA2   : in std_logic_vector(3 downto 0);
-    inA3   : in std_logic_vector(3 downto 0);
-    inWD3  : in std_logic_vector(19 downto 0);
-    inWE3  : in std_logic;
-    inCLK  : in std_logic;
-    inRST  : in std_logic;
-    outRD1 : out std_logic_vector(19 downto 0);
-    outRD2 : out std_logic_vector(19 downto 0)
+    inRegASel   : in std_logic_vector(3 downto 0);
+    inRegBSel   : in std_logic_vector(3 downto 0);
+    inRegWSel   : in std_logic_vector(3 downto 0);
+    inRegWVal  : in std_logic_vector(19 downto 0);
+    inRegWE  : in std_logic;
+    inClk  : in std_logic;
+    inRst  : in std_logic;
+    outRegAVal : out std_logic_vector(19 downto 0);
+    outRegBVal : out std_logic_vector(19 downto 0)
   );
 end entity;
 
@@ -59,35 +59,35 @@ architecture Arch of RegFile is
       outX : out std_logic_vector(15 downto 0)
     );
   end component;
-  signal s_outDec   :    std_logic_vector(15 downto 0);
-  signal s_outAnd   :    std_logic_vector(15 downto 0);
-  signal s_outR     : logic_vector_vector(15 downto 0);
+  signal sigDec   :    std_logic_vector(15 downto 0);
+  signal sigAnd   :    std_logic_vector(15 downto 0);
+  signal sigR     : logic_vector_vector(15 downto 0);
 begin
   Dec : Dec16 port map(
-    inA  => inA3,
-    outX => s_outDec
+    inA  => inRegWSel,
+    outX => sigDec
   );
-  s_outAnd <= s_outDec and (15 downto 0 => inWE3);
+  sigAnd <= sigDec and (15 downto 0 => inRegWE);
 
-  s_outR(0) <= (others => '0');
+  sigR(0) <= (others => '0');
   Gen_Regs : for idx in 1 to 15 generate
     Reg : Reg20 port map(
-      inD   => inWD3,
+      inD   => inRegWVal,
       inCLK => inCLK,
       inRST => inRST,
-      inWE  => s_outAnd(idx),
-      outQ  => s_outR(idx)
+      inWE  => sigAnd(idx),
+      outQ  => sigR(idx)
     );
   end generate;
 
   Mux_inst1 : Mux16 port map(
-    inA  => s_outR,
-    inS  => inA1,
-    outX => outRD1
+    inA  => sigR,
+    inS  => inRegASel,
+    outX => outRegAVal
   );
   Mux_inst2 : Mux16 port map(
-    inA  => s_outR,
-    inS  => inA2,
-    outX => outRD2
+    inA  => sigR,
+    inS  => inRegBSel,
+    outX => outRegBVal
   );
 end Arch;

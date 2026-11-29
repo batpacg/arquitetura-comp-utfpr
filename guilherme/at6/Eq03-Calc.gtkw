@@ -1,0 +1,49 @@
+[*]
+[*] GTKWave Analyzer v3.3.128 (w)1999-2026 BSI
+[*] Sun Nov 29 18:50:29 2026
+[*]
+[dumpfile] "/home/batpacg/Git/arquitetura-comp-utfpr/guilherme/at6/Eq03-Calc.ghw"
+[dumpfile_mtime] "Sun Nov 29 18:47:07 2026"
+[dumpfile_size] 3575
+[savefile] "/home/batpacg/Git/arquitetura-comp-utfpr/guilherme/at6/Eq03-Calc.gtkw"
+[timestart] 0
+[size] 1694 987
+[pos] -5 -2
+*-27.992672 200000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] top.
+[treeopen] top.calc_tb.
+[treeopen] top.calc_tb.uut.
+[sst_width] 254
+[signals_width] 270
+[sst_expanded] 1
+[sst_vpaned_height] 286
+@200
+-Input
+@28
+[color] 3
+top.calc_tb.uut.inclk
+[color] 3
+top.calc_tb.uut.inrst
+@200
+-
+-State
+@28
+[color] 5
+top.calc_tb.uut.sigdojmp
+@100000028
+[color] 5
+top.calc_tb.uut.sigdoinc
+@28
+[color] 5
+top.calc_tb.uut.outstate
+@200
+-
+-Output
+@24
+[color] 7
+#{top.calc_tb.sigaddr[7:0]} top.calc_tb.sigaddr[7] top.calc_tb.sigaddr[6] top.calc_tb.sigaddr[5] top.calc_tb.sigaddr[4] top.calc_tb.sigaddr[3] top.calc_tb.sigaddr[2] top.calc_tb.sigaddr[1] top.calc_tb.sigaddr[0]
+@23
+[color] 7
+#{top.calc_tb.siginst[19:0]} top.calc_tb.siginst[19] top.calc_tb.siginst[18] top.calc_tb.siginst[17] top.calc_tb.siginst[16] top.calc_tb.siginst[15] top.calc_tb.siginst[14] top.calc_tb.siginst[13] top.calc_tb.siginst[12] top.calc_tb.siginst[11] top.calc_tb.siginst[10] top.calc_tb.siginst[9] top.calc_tb.siginst[8] top.calc_tb.siginst[7] top.calc_tb.siginst[6] top.calc_tb.siginst[5] top.calc_tb.siginst[4] top.calc_tb.siginst[3] top.calc_tb.siginst[2] top.calc_tb.siginst[1] top.calc_tb.siginst[0]
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,76 @@
+[*]
+[*] Equipe 3 - Desvios condicionais (lab 7)
+[*] versao detalhada: estado, instrucao, ULA e flags
+[*]
+[dumpfile] "Eq03-DesvCond.ghw"
+[savefile] "Eq03-DesvCond-detalhado.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[treeopen] top.
+[treeopen] top.desvcond_tb.
+[sst_width] 260
+[signals_width] 320
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@200
+-Controle
+@28
+[color] 3
++{RESET} top.desvcond_tb.s_inrst
+@28
+[color] 3
++{CLOCK} top.desvcond_tb.s_inclk
+@24
+[color] 2
++{ESTADO 0=busca 1=decod 2=exec} #{top.desvcond_tb.s_outestado[1:0]} top.desvcond_tb.s_outestado[1] top.desvcond_tb.s_outestado[0]
+@200
+-Programa
+@24
+[color] 1
++{PC} #{top.desvcond_tb.s_outpc[7:0]} top.desvcond_tb.s_outpc[7] top.desvcond_tb.s_outpc[6] top.desvcond_tb.s_outpc[5] top.desvcond_tb.s_outpc[4] top.desvcond_tb.s_outpc[3] top.desvcond_tb.s_outpc[2] top.desvcond_tb.s_outpc[1] top.desvcond_tb.s_outpc[0]
+@22
+[color] 5
++{INSTRUCAO (hexa)} #{top.desvcond_tb.s_outinstr[11:0]} top.desvcond_tb.s_outinstr[11] top.desvcond_tb.s_outinstr[10] top.desvcond_tb.s_outinstr[9] top.desvcond_tb.s_outinstr[8] top.desvcond_tb.s_outinstr[7] top.desvcond_tb.s_outinstr[6] top.desvcond_tb.s_outinstr[5] top.desvcond_tb.s_outinstr[4] top.desvcond_tb.s_outinstr[3] top.desvcond_tb.s_outinstr[2] top.desvcond_tb.s_outinstr[1] top.desvcond_tb.s_outinstr[0]
+@200
+-ULA e flags
+@24
+[color] 4
++{in_A} #{top.desvcond_tb.s_outula_a[19:0]} top.desvcond_tb.s_outula_a[19] top.desvcond_tb.s_outula_a[18] top.desvcond_tb.s_outula_a[17] top.desvcond_tb.s_outula_a[16] top.desvcond_tb.s_outula_a[15] top.desvcond_tb.s_outula_a[14] top.desvcond_tb.s_outula_a[13] top.desvcond_tb.s_outula_a[12] top.desvcond_tb.s_outula_a[11] top.desvcond_tb.s_outula_a[10] top.desvcond_tb.s_outula_a[9] top.desvcond_tb.s_outula_a[8] top.desvcond_tb.s_outula_a[7] top.desvcond_tb.s_outula_a[6] top.desvcond_tb.s_outula_a[5] top.desvcond_tb.s_outula_a[4] top.desvcond_tb.s_outula_a[3] top.desvcond_tb.s_outula_a[2] top.desvcond_tb.s_outula_a[1] top.desvcond_tb.s_outula_a[0]
+@24
+[color] 4
++{in_B} #{top.desvcond_tb.s_outula_b[19:0]} top.desvcond_tb.s_outula_b[19] top.desvcond_tb.s_outula_b[18] top.desvcond_tb.s_outula_b[17] top.desvcond_tb.s_outula_b[16] top.desvcond_tb.s_outula_b[15] top.desvcond_tb.s_outula_b[14] top.desvcond_tb.s_outula_b[13] top.desvcond_tb.s_outula_b[12] top.desvcond_tb.s_outula_b[11] top.desvcond_tb.s_outula_b[10] top.desvcond_tb.s_outula_b[9] top.desvcond_tb.s_outula_b[8] top.desvcond_tb.s_outula_b[7] top.desvcond_tb.s_outula_b[6] top.desvcond_tb.s_outula_b[5] top.desvcond_tb.s_outula_b[4] top.desvcond_tb.s_outula_b[3] top.desvcond_tb.s_outula_b[2] top.desvcond_tb.s_outula_b[1] top.desvcond_tb.s_outula_b[0]
+@24
+[color] 6
++{saida ULA} #{top.desvcond_tb.s_outula_r[19:0]} top.desvcond_tb.s_outula_r[19] top.desvcond_tb.s_outula_r[18] top.desvcond_tb.s_outula_r[17] top.desvcond_tb.s_outula_r[16] top.desvcond_tb.s_outula_r[15] top.desvcond_tb.s_outula_r[14] top.desvcond_tb.s_outula_r[13] top.desvcond_tb.s_outula_r[12] top.desvcond_tb.s_outula_r[11] top.desvcond_tb.s_outula_r[10] top.desvcond_tb.s_outula_r[9] top.desvcond_tb.s_outula_r[8] top.desvcond_tb.s_outula_r[7] top.desvcond_tb.s_outula_r[6] top.desvcond_tb.s_outula_r[5] top.desvcond_tb.s_outula_r[4] top.desvcond_tb.s_outula_r[3] top.desvcond_tb.s_outula_r[2] top.desvcond_tb.s_outula_r[1] top.desvcond_tb.s_outula_r[0]
+@28
+[color] 2
++{flag Z} top.desvcond_tb.s_outflag_z
+@28
+[color] 2
++{flag LT} top.desvcond_tb.s_outflag_lt
+@200
+-Registradores
+@24
+[color] 7
++{R1 (soma anterior)} #{top.desvcond_tb.s_outr1[19:0]} top.desvcond_tb.s_outr1[19] top.desvcond_tb.s_outr1[18] top.desvcond_tb.s_outr1[17] top.desvcond_tb.s_outr1[16] top.desvcond_tb.s_outr1[15] top.desvcond_tb.s_outr1[14] top.desvcond_tb.s_outr1[13] top.desvcond_tb.s_outr1[12] top.desvcond_tb.s_outr1[11] top.desvcond_tb.s_outr1[10] top.desvcond_tb.s_outr1[9] top.desvcond_tb.s_outr1[8] top.desvcond_tb.s_outr1[7] top.desvcond_tb.s_outr1[6] top.desvcond_tb.s_outr1[5] top.desvcond_tb.s_outr1[4] top.desvcond_tb.s_outr1[3] top.desvcond_tb.s_outr1[2] top.desvcond_tb.s_outr1[1] top.desvcond_tb.s_outr1[0]
+@24
+[color] 1
++{R2 (resultado)} #{top.desvcond_tb.s_outr2[19:0]} top.desvcond_tb.s_outr2[19] top.desvcond_tb.s_outr2[18] top.desvcond_tb.s_outr2[17] top.desvcond_tb.s_outr2[16] top.desvcond_tb.s_outr2[15] top.desvcond_tb.s_outr2[14] top.desvcond_tb.s_outr2[13] top.desvcond_tb.s_outr2[12] top.desvcond_tb.s_outr2[11] top.desvcond_tb.s_outr2[10] top.desvcond_tb.s_outr2[9] top.desvcond_tb.s_outr2[8] top.desvcond_tb.s_outr2[7] top.desvcond_tb.s_outr2[6] top.desvcond_tb.s_outr2[5] top.desvcond_tb.s_outr2[4] top.desvcond_tb.s_outr2[3] top.desvcond_tb.s_outr2[2] top.desvcond_tb.s_outr2[1] top.desvcond_tb.s_outr2[0]
+@24
+[color] 2
++{R3 (contador)} #{top.desvcond_tb.s_outr3[19:0]} top.desvcond_tb.s_outr3[19] top.desvcond_tb.s_outr3[18] top.desvcond_tb.s_outr3[17] top.desvcond_tb.s_outr3[16] top.desvcond_tb.s_outr3[15] top.desvcond_tb.s_outr3[14] top.desvcond_tb.s_outr3[13] top.desvcond_tb.s_outr3[12] top.desvcond_tb.s_outr3[11] top.desvcond_tb.s_outr3[10] top.desvcond_tb.s_outr3[9] top.desvcond_tb.s_outr3[8] top.desvcond_tb.s_outr3[7] top.desvcond_tb.s_outr3[6] top.desvcond_tb.s_outr3[5] top.desvcond_tb.s_outr3[4] top.desvcond_tb.s_outr3[3] top.desvcond_tb.s_outr3[2] top.desvcond_tb.s_outr3[1] top.desvcond_tb.s_outr3[0]
+@24
+[color] 4
++{R4 (vezes)} #{top.desvcond_tb.s_outr4[19:0]} top.desvcond_tb.s_outr4[19] top.desvcond_tb.s_outr4[18] top.desvcond_tb.s_outr4[17] top.desvcond_tb.s_outr4[16] top.desvcond_tb.s_outr4[15] top.desvcond_tb.s_outr4[14] top.desvcond_tb.s_outr4[13] top.desvcond_tb.s_outr4[12] top.desvcond_tb.s_outr4[11] top.desvcond_tb.s_outr4[10] top.desvcond_tb.s_outr4[9] top.desvcond_tb.s_outr4[8] top.desvcond_tb.s_outr4[7] top.desvcond_tb.s_outr4[6] top.desvcond_tb.s_outr4[5] top.desvcond_tb.s_outr4[4] top.desvcond_tb.s_outr4[3] top.desvcond_tb.s_outr4[2] top.desvcond_tb.s_outr4[1] top.desvcond_tb.s_outr4[0]
+@24
+[color] 4
++{R5 (parcela)} #{top.desvcond_tb.s_outr5[19:0]} top.desvcond_tb.s_outr5[19] top.desvcond_tb.s_outr5[18] top.desvcond_tb.s_outr5[17] top.desvcond_tb.s_outr5[16] top.desvcond_tb.s_outr5[15] top.desvcond_tb.s_outr5[14] top.desvcond_tb.s_outr5[13] top.desvcond_tb.s_outr5[12] top.desvcond_tb.s_outr5[11] top.desvcond_tb.s_outr5[10] top.desvcond_tb.s_outr5[9] top.desvcond_tb.s_outr5[8] top.desvcond_tb.s_outr5[7] top.desvcond_tb.s_outr5[6] top.desvcond_tb.s_outr5[5] top.desvcond_tb.s_outr5[4] top.desvcond_tb.s_outr5[3] top.desvcond_tb.s_outr5[2] top.desvcond_tb.s_outr5[1] top.desvcond_tb.s_outr5[0]
+@24
+[color] 6
++{R6 (comparacoes)} #{top.desvcond_tb.s_outr6[19:0]} top.desvcond_tb.s_outr6[19] top.desvcond_tb.s_outr6[18] top.desvcond_tb.s_outr6[17] top.desvcond_tb.s_outr6[16] top.desvcond_tb.s_outr6[15] top.desvcond_tb.s_outr6[14] top.desvcond_tb.s_outr6[13] top.desvcond_tb.s_outr6[12] top.desvcond_tb.s_outr6[11] top.desvcond_tb.s_outr6[10] top.desvcond_tb.s_outr6[9] top.desvcond_tb.s_outr6[8] top.desvcond_tb.s_outr6[7] top.desvcond_tb.s_outr6[6] top.desvcond_tb.s_outr6[5] top.desvcond_tb.s_outr6[4] top.desvcond_tb.s_outr6[3] top.desvcond_tb.s_outr6[2] top.desvcond_tb.s_outr6[1] top.desvcond_tb.s_outr6[0]
+@24
+[color] 6
++{R7} #{top.desvcond_tb.s_outr7[19:0]} top.desvcond_tb.s_outr7[19] top.desvcond_tb.s_outr7[18] top.desvcond_tb.s_outr7[17] top.desvcond_tb.s_outr7[16] top.desvcond_tb.s_outr7[15] top.desvcond_tb.s_outr7[14] top.desvcond_tb.s_outr7[13] top.desvcond_tb.s_outr7[12] top.desvcond_tb.s_outr7[11] top.desvcond_tb.s_outr7[10] top.desvcond_tb.s_outr7[9] top.desvcond_tb.s_outr7[8] top.desvcond_tb.s_outr7[7] top.desvcond_tb.s_outr7[6] top.desvcond_tb.s_outr7[5] top.desvcond_tb.s_outr7[4] top.desvcond_tb.s_outr7[3] top.desvcond_tb.s_outr7[2] top.desvcond_tb.s_outr7[1] top.desvcond_tb.s_outr7[0]
+[pattern_trace] 1
+[pattern_trace] 0

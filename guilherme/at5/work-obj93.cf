@@ -1,0 +1,16 @@
+v 4
+file . "Eq03-ROM_PC_UC_tb.vhd" "83a8ff36d8be6a1d3da32d6c09f7429a2517ab3a" "20261129161537.047":
+  entity rom_pc_uc_tb at 22( 855) + 0 on 279;
+  architecture test of rom_pc_uc_tb at 29( 961) + 0 on 280;
+file . "Eq03-MaqEstados.vhd" "a2a86a32af189b80f089ebb89261580a1a74d333" "20261129161537.041":
+  entity maqestados at 19( 697) + 0 on 275;
+  architecture arch of maqestados at 34( 1271) + 0 on 276;
+file . "Eq03-Rom.vhd" "7d6d2630e8ecffb19cc139c64a16d0cab9f5a9fd" "20261129161537.036":
+  entity rom at 26( 845) + 0 on 271;
+  architecture arch of rom at 37( 1095) + 0 on 272;
+file . "Eq03-ProgramCounter.vhd" "45e177ddc4bb8e2bd6e0720db877980f6d929f2b" "20261129161537.039":
+  entity programcounter at 19( 693) + 0 on 273;
+  architecture arch of programcounter at 34( 1248) + 0 on 274;
+file . "Eq03-ROM_PC_UC.vhd" "6547a8a97f152b1811ff30b6fe4cea4cfb42b15b" "20261129161537.044":
+  entity rom_pc_uc at 26( 1117) + 0 on 277;
+  architecture arch of rom_pc_uc at 40( 1569) + 0 on 278;

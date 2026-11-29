@@ -1,0 +1,87 @@
+[*]
+[*] Equipe 3 - Calculadora Programavel (lab 6)
+[*] versao detalhada, com os campos da instrucao
+[*]
+[dumpfile] "Eq03-Calc.ghw"
+[savefile] "Eq03-Calc-detalhado.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[treeopen] top.
+[treeopen] top.calc_tb.
+[sst_width] 260
+[signals_width] 320
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@200
+-Controle
+@28
+[color] 3
++{RESET} top.calc_tb.s_inrst
+@28
+[color] 3
++{CLOCK} top.calc_tb.s_inclk
+@24
+[color] 2
++{ESTADO} #{top.calc_tb.s_outestado[1:0]} top.calc_tb.s_outestado[1] top.calc_tb.s_outestado[0]
+@200
+-Programa
+@24
+[color] 1
++{PC} #{top.calc_tb.s_outpc[7:0]} top.calc_tb.s_outpc[7] top.calc_tb.s_outpc[6] top.calc_tb.s_outpc[5] top.calc_tb.s_outpc[4] top.calc_tb.s_outpc[3] top.calc_tb.s_outpc[2] top.calc_tb.s_outpc[1] top.calc_tb.s_outpc[0]
+@22
+[color] 5
++{INSTRUCAO (hexa)} #{top.calc_tb.s_outinstr[11:0]} top.calc_tb.s_outinstr[11] top.calc_tb.s_outinstr[10] top.calc_tb.s_outinstr[9] top.calc_tb.s_outinstr[8] top.calc_tb.s_outinstr[7] top.calc_tb.s_outinstr[6] top.calc_tb.s_outinstr[5] top.calc_tb.s_outinstr[4] top.calc_tb.s_outinstr[3] top.calc_tb.s_outinstr[2] top.calc_tb.s_outinstr[1] top.calc_tb.s_outinstr[0]
+@200
+-Campos da instrucao (UUT)
+@22
+[color] 5
++{opcode} #{top.calc_tb.uut.s_opcode[2:0]} top.calc_tb.uut.s_opcode[2] top.calc_tb.uut.s_opcode[1] top.calc_tb.uut.s_opcode[0]
+@24
+[color] 5
++{rd} #{top.calc_tb.uut.s_rd[2:0]} top.calc_tb.uut.s_rd[2] top.calc_tb.uut.s_rd[1] top.calc_tb.uut.s_rd[0]
+@24
+[color] 5
++{rs} #{top.calc_tb.uut.s_rs[2:0]} top.calc_tb.uut.s_rs[2] top.calc_tb.uut.s_rs[1] top.calc_tb.uut.s_rs[0]
+@24
+[color] 5
++{rt/imediato} #{top.calc_tb.uut.s_rt[2:0]} top.calc_tb.uut.s_rt[2] top.calc_tb.uut.s_rt[1] top.calc_tb.uut.s_rt[0]
+@28
+[color] 2
++{WE3} top.calc_tb.uut.s_we3
+@28
+[color] 2
++{SELI} top.calc_tb.uut.s_seli
+@28
+[color] 2
++{INC} top.calc_tb.uut.s_inc
+@28
+[color] 2
++{JMP} top.calc_tb.uut.s_jmp
+@200
+-ULA
+@24
+[color] 4
++{in_A} #{top.calc_tb.s_outula_a[19:0]} top.calc_tb.s_outula_a[19] top.calc_tb.s_outula_a[18] top.calc_tb.s_outula_a[17] top.calc_tb.s_outula_a[16] top.calc_tb.s_outula_a[15] top.calc_tb.s_outula_a[14] top.calc_tb.s_outula_a[13] top.calc_tb.s_outula_a[12] top.calc_tb.s_outula_a[11] top.calc_tb.s_outula_a[10] top.calc_tb.s_outula_a[9] top.calc_tb.s_outula_a[8] top.calc_tb.s_outula_a[7] top.calc_tb.s_outula_a[6] top.calc_tb.s_outula_a[5] top.calc_tb.s_outula_a[4] top.calc_tb.s_outula_a[3] top.calc_tb.s_outula_a[2] top.calc_tb.s_outula_a[1] top.calc_tb.s_outula_a[0]
+@24
+[color] 4
++{in_B} #{top.calc_tb.s_outula_b[19:0]} top.calc_tb.s_outula_b[19] top.calc_tb.s_outula_b[18] top.calc_tb.s_outula_b[17] top.calc_tb.s_outula_b[16] top.calc_tb.s_outula_b[15] top.calc_tb.s_outula_b[14] top.calc_tb.s_outula_b[13] top.calc_tb.s_outula_b[12] top.calc_tb.s_outula_b[11] top.calc_tb.s_outula_b[10] top.calc_tb.s_outula_b[9] top.calc_tb.s_outula_b[8] top.calc_tb.s_outula_b[7] top.calc_tb.s_outula_b[6] top.calc_tb.s_outula_b[5] top.calc_tb.s_outula_b[4] top.calc_tb.s_outula_b[3] top.calc_tb.s_outula_b[2] top.calc_tb.s_outula_b[1] top.calc_tb.s_outula_b[0]
+@24
+[color] 6
++{saida ULA} #{top.calc_tb.s_outula_r[19:0]} top.calc_tb.s_outula_r[19] top.calc_tb.s_outula_r[18] top.calc_tb.s_outula_r[17] top.calc_tb.s_outula_r[16] top.calc_tb.s_outula_r[15] top.calc_tb.s_outula_r[14] top.calc_tb.s_outula_r[13] top.calc_tb.s_outula_r[12] top.calc_tb.s_outula_r[11] top.calc_tb.s_outula_r[10] top.calc_tb.s_outula_r[9] top.calc_tb.s_outula_r[8] top.calc_tb.s_outula_r[7] top.calc_tb.s_outula_r[6] top.calc_tb.s_outula_r[5] top.calc_tb.s_outula_r[4] top.calc_tb.s_outula_r[3] top.calc_tb.s_outula_r[2] top.calc_tb.s_outula_r[1] top.calc_tb.s_outula_r[0]
+@200
+-Registradores
+@24
+[color] 7
++{R4} #{top.calc_tb.s_outr4[19:0]} top.calc_tb.s_outr4[19] top.calc_tb.s_outr4[18] top.calc_tb.s_outr4[17] top.calc_tb.s_outr4[16] top.calc_tb.s_outr4[15] top.calc_tb.s_outr4[14] top.calc_tb.s_outr4[13] top.calc_tb.s_outr4[12] top.calc_tb.s_outr4[11] top.calc_tb.s_outr4[10] top.calc_tb.s_outr4[9] top.calc_tb.s_outr4[8] top.calc_tb.s_outr4[7] top.calc_tb.s_outr4[6] top.calc_tb.s_outr4[5] top.calc_tb.s_outr4[4] top.calc_tb.s_outr4[3] top.calc_tb.s_outr4[2] top.calc_tb.s_outr4[1] top.calc_tb.s_outr4[0]
+@24
+[color] 7
++{R5} #{top.calc_tb.s_outr5[19:0]} top.calc_tb.s_outr5[19] top.calc_tb.s_outr5[18] top.calc_tb.s_outr5[17] top.calc_tb.s_outr5[16] top.calc_tb.s_outr5[15] top.calc_tb.s_outr5[14] top.calc_tb.s_outr5[13] top.calc_tb.s_outr5[12] top.calc_tb.s_outr5[11] top.calc_tb.s_outr5[10] top.calc_tb.s_outr5[9] top.calc_tb.s_outr5[8] top.calc_tb.s_outr5[7] top.calc_tb.s_outr5[6] top.calc_tb.s_outr5[5] top.calc_tb.s_outr5[4] top.calc_tb.s_outr5[3] top.calc_tb.s_outr5[2] top.calc_tb.s_outr5[1] top.calc_tb.s_outr5[0]
+@24
+[color] 7
++{R6} #{top.calc_tb.s_outr6[19:0]} top.calc_tb.s_outr6[19] top.calc_tb.s_outr6[18] top.calc_tb.s_outr6[17] top.calc_tb.s_outr6[16] top.calc_tb.s_outr6[15] top.calc_tb.s_outr6[14] top.calc_tb.s_outr6[13] top.calc_tb.s_outr6[12] top.calc_tb.s_outr6[11] top.calc_tb.s_outr6[10] top.calc_tb.s_outr6[9] top.calc_tb.s_outr6[8] top.calc_tb.s_outr6[7] top.calc_tb.s_outr6[6] top.calc_tb.s_outr6[5] top.calc_tb.s_outr6[4] top.calc_tb.s_outr6[3] top.calc_tb.s_outr6[2] top.calc_tb.s_outr6[1] top.calc_tb.s_outr6[0]
+@24
+[color] 1
++{R7} #{top.calc_tb.s_outr7[19:0]} top.calc_tb.s_outr7[19] top.calc_tb.s_outr7[18] top.calc_tb.s_outr7[17] top.calc_tb.s_outr7[16] top.calc_tb.s_outr7[15] top.calc_tb.s_outr7[14] top.calc_tb.s_outr7[13] top.calc_tb.s_outr7[12] top.calc_tb.s_outr7[11] top.calc_tb.s_outr7[10] top.calc_tb.s_outr7[9] top.calc_tb.s_outr7[8] top.calc_tb.s_outr7[7] top.calc_tb.s_outr7[6] top.calc_tb.s_outr7[5] top.calc_tb.s_outr7[4] top.calc_tb.s_outr7[3] top.calc_tb.s_outr7[2] top.calc_tb.s_outr7[1] top.calc_tb.s_outr7[0]
+[pattern_trace] 1
+[pattern_trace] 0

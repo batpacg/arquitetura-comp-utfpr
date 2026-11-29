@@ -12,20 +12,21 @@ use work.types.all;
 
 entity ULARegs is
   port(
-    inECONST : in std_logic;                     -- Enable Constant. Para o MUX.
-    inCONST  : in std_logic_vector(19 downto 0);
+    -- Enable Constant. Para o MUX.
+    inConstE : in std_logic;
+    inConst  : in std_logic_vector(19 downto 0);
     -- RegFile
-    inA1     : in std_logic_vector(3 downto 0);
-    inA2     : in std_logic_vector(3 downto 0);
-    inA3     : in std_logic_vector(3 downto 0);
-    inWE3    : in std_logic;
-    inCLK    : in std_logic;
-    inRST    : in std_logic;
-    outRD1   : out std_logic_vector(19 downto 0);
-    outRD2   : out std_logic_vector(19 downto 0);
+    inRegASel     : in std_logic_vector(3 downto 0);
+    inRegBSel     : in std_logic_vector(3 downto 0);
+    inRegWSel     : in std_logic_vector(3 downto 0);
+    inRegWE    : in std_logic;
+    inClk    : in std_logic;
+    inRst    : in std_logic;
+    outRegAVal   : out std_logic_vector(19 downto 0);
+    outRegBVal   : out std_logic_vector(19 downto 0);
     -- Ula
     inOP     : in std_logic_vector(1 downto 0);
-    outFLAGS : out std_logic_vector(1 downto 0)
+    outFlags : out std_logic_vector(1 downto 0)
   );
 end entity;
 
@@ -40,15 +41,15 @@ architecture Arch of ULARegs is
   end component;
   component RegFile is
     port(
-      inA1   : in std_logic_vector(3 downto 0);
-      inA2   : in std_logic_vector(3 downto 0);
-      inA3   : in std_logic_vector(3 downto 0);
-      inWD3  : in std_logic_vector(19 downto 0);
-      inWE3  : in std_logic;
-      inCLK  : in std_logic;
-      inRST  : in std_logic;
-      outRD1 : out std_logic_vector(19 downto 0);
-      outRD2 : out std_logic_vector(19 downto 0)
+      inRegASel   : in std_logic_vector(3 downto 0);
+      inRegBSel   : in std_logic_vector(3 downto 0);
+      inRegWSel   : in std_logic_vector(3 downto 0);
+      inRegWVal  : in std_logic_vector(19 downto 0);
+      inRegWE  : in std_logic;
+      inClk  : in std_logic;
+      inRst  : in std_logic;
+      outRegAVal : out std_logic_vector(19 downto 0);
+      outRegBVal : out std_logic_vector(19 downto 0)
     );
   end component;
   component Ula is
@@ -63,24 +64,24 @@ architecture Arch of ULARegs is
   end component;
   signal s_RegFile_WD3 : unsigned(19 downto 0);
   signal s_RegFile_RD1 : std_logic_vector(19 downto 0);
-  signal s_RegFile_RD2: std_logic_vector(19 downto 0);
+  signal sigRegB: std_logic_vector(19 downto 0);
   signal s_Mux_Const : std_logic_vector(19 downto 0);
 begin
   RegFile_inst : RegFile port map(
-    inA1   => inA1,
-    inA2   => inA2,
-    inA3   => inA3,
-    inWD3  => std_logic_vector(s_RegFile_WD3),
-    inWE3  => inWE3,
-    inCLK  => inCLK,
-    inRST  => inRST,
-    outRD1 => s_RegFile_RD1,
-    outRD2 => s_RegFile_RD2
+    inRegASel   => inRegASel,
+    inRegBSel   => inRegBSel,
+    inRegWSel   => inRegWSel,
+    inRegWVal  => std_logic_vector(s_RegFile_WD3),
+    inRegWE  => inRegWE,
+    inClk  => inClk,
+    inRst  => inRst,
+    outRegAVal => s_RegFile_RD1,
+    outRegBVal => sigRegB
   );
   Mux_inst : Mux2 port map(
-    inA  => s_RegFile_RD2,
-    inB  => inCONST,
-    inS  => inECONST,
+    inA  => sigRegB,
+    inB  => inConst,
+    inS  => inConstE,
     outX => s_Mux_Const
   );
   Ula_inst : Ula port map(
@@ -88,9 +89,9 @@ begin
     inA   => unsigned(s_RegFile_RD1),
     inB   => unsigned(s_Mux_Const),
     outR  => s_RegFile_WD3,
-    outZ  => outFLAGS(0),
-    outLT => outFLAGS(1)
+    outZ  => outFlags(0),
+    outLT => outFlags(1)
   );
-  outRD1 <= s_RegFile_RD1;
-  outRD2 <= s_RegFile_RD2;
+  outRegAVal <= s_RegFile_RD1;
+  outRegBVal <= sigRegB;
 end Arch;

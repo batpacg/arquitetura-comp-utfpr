@@ -1,0 +1,132 @@
+===============================================================================
+ Equipe 3 - ISA da Calculadora Programavel (laboratorio 6)
+ Autor(es)[RA]: Guilherme Pacheco Batista [2404753]
+                Ramon M. P. Mariano       [2028905]
+===============================================================================
+
+1. CARACTERISTICAS GERAIS
+-------------------------------------------------------------------------------
+ Largura da instrucao .......... 12 bits
+ Memoria de programa (ROM) ..... 128 posicoes de 12 bits (enderecos 0 a 127)
+ Largura dos dados ............. 20 bits (ULA e banco de registradores)
+ Program Counter ............... 8 bits (7 chegam na ROM)
+ Registradores enderecaveis .... 8 (R0 a R7), num banco fisico de 16 x 20 bits
+ R0 ............................ vale sempre zero, como o $zero do MIPS
+ Ciclo de instrucao ............ 3 estados (busca, decodifica, executa)
+
+ A instrucao continua com os 12 bits do laboratorio 5, o que mantem o
+ RAMDisp da placa (8 bits de PC + 12 bits de instrucao) valendo sem mudanca.
+ Como 12 bits nao comportam opcode de 4 bits mais tres campos de registrador
+ de 4 bits, os campos de registrador tem 3 bits e a ISA endereca R0 a R7. O
+ banco continua com 16 registradores: o bit mais significativo do endereco
+ entra como zero.
+
+2. FORMATOS DE INSTRUCAO
+-------------------------------------------------------------------------------
+ Tipo R (opera dois registradores)
+
+     11 10 9 | 8 7 6 | 5 4 3 | 2 1 0
+     opcode  |  rd   |  rs   |  rt
+       3 bits  3 bits  3 bits  3 bits
+
+     rd <- rs (operacao) rt
+
+ Tipo I (opera um registrador e uma constante)
+
+     11 10 9 | 8 7 6 | 5 4 3 | 2 1 0
+     opcode  |  rd   |  rs   |  imediato
+       3 bits  3 bits  3 bits  3 bits
+
+     rd <- rs (operacao) imediato        imediato sem sinal, de 0 a 7
+
+ Tipo J (salto)
+
+     11 10 9 | 8 7 6 5 4 3 2 1 0
+     opcode  |     endereco
+       3 bits       9 bits
+
+     PC <- endereco                      dos 9 bits, 7 chegam na ROM (0 a 127)
+
+ Os tipos R e I tem o mesmo desenho: mudam apenas a leitura do ultimo campo,
+ que e' o numero de um registrador (R) ou uma constante (I). Quem escolhe e'
+ a Unidade de Controle, pelo opcode, no sinal que seleciona a entrada B da ULA.
+
+3. OPCODES IMPLEMENTADOS
+-------------------------------------------------------------------------------
+ opcode | mnemonico | formato | operacao                      | ULA
+ -------+-----------+---------+-------------------------------+-------------
+  000   | NOP       |    -    | nada acontece                 |   -
+  001   | ADDI      |    I    | rd <- rs + imediato           | soma   (000)
+  010   | ADD       |    R    | rd <- rs + rt                 | soma   (000)
+  011   | SUB       |    R    | rd <- rs - rt                 | sub    (001)
+  100   | SUBI      |    I    | rd <- rs - imediato           | sub    (001)
+  101   | DIV       |    R    | rd <- rs / rt                 | div    (100)
+  110   | DIVI      |    I    | rd <- rs / imediato           | div    (100)
+  111   | JMP       |    J    | PC <- endereco                |   -
+
+ Escrevem no banco de registradores: ADDI, ADD, SUB, SUBI, DIV e DIVI.
+ Nao escrevem: NOP e JMP.
+
+ Pseudo-instrucoes (escritas com os opcodes acima):
+
+   MOV  rd, rs       ->  ADD  rd, rs, R0     rd <- rs + 0
+   LI   rd, imediato ->  ADDI rd, R0, imed   rd <- 0 + imediato
+
+ A divisao e' inteira e sem sinal. Divisor igual a zero devolve zero, para
+ nao quebrar a simulacao.
+
+4. OPERACOES DA ULA (campo inOP, 3 bits)
+-------------------------------------------------------------------------------
+   000  soma            A + B
+   001  subtracao       A - B
+   010  multiplicacao   A * B      (do laboratorio 2, nao usada nesta ISA)
+   011  xor             A xor B    (do laboratorio 2, nao usada nesta ISA)
+   100  divisao         A / B      (acrescentada no laboratorio 6)
+
+5. SINAIS GERADOS PELA UNIDADE DE CONTROLE
+-------------------------------------------------------------------------------
+ estado      00 busca, 01 decodifica, 10 executa
+ INC         soma 1 no PC               executa, e opcode diferente de JMP
+ JMP         carrega o endereco no PC   executa, e opcode igual a JMP
+ WE3         escreve em rd              executa, e opcode nao e' NOP nem JMP
+ SELI        entrada B da ULA e' o imediato    opcode ADDI, SUBI ou DIVI
+ OP          operacao da ULA            conforme a tabela do item 3
+
+ A leitura do banco e o calculo da ULA sao combinacionais, entao ja' estao
+ prontos no estado de busca. A escrita no registrador destino e o avanco do
+ PC acontecem juntos, na borda de clock do estado de execucao.
+
+6. PROGRAMA DO LABORATORIO 6
+-------------------------------------------------------------------------------
+ end. | binario            | hexa  | assembly          | efeito
+ -----+--------------------+-------+-------------------+----------------------
+   0  | 001_100_000_100    | 304h  | ADDI R4, R0, 4    | R4 <- 4
+   1  | 001_101_000_110    | 346h  | ADDI R5, R0, 6    | R5 <- 6
+   2  | 010_110_100_101    | 5A5h  | ADD  R6, R4, R5   | R6 <- R4 + R5
+   3  | 100_110_110_010    | 9B2h  | SUBI R6, R6, 2    | R6 <- R6 - 2
+   4  | 111_000001111      | E0Fh  | JMP  15           | salta para o end. 15
+ 5-14 | 000_000_000_000    | 000h  | NOP               | nao usados
+  15  | 010_100_110_000    | 530h  | ADD  R4, R6, R0   | R4 <- R6 (MOV R4, R6)
+  16  | 110_111_110_011    | DF3h  | DIVI R7, R6, 3    | R7 <- R6 / 3
+  17  | 111_000000010      | E02h  | JMP  2            | volta para o end. 2
+
+ Valores a cada passagem pelo laco:
+
+   passagem | R4 | R5 | R6 apos a soma | R6 apos a subtracao | R7
+   ---------+----+----+----------------+---------------------+----
+      1a    |  4 |  6 |       10       |          8          |  2
+      2a    |  8 |  6 |       14       |         12          |  4
+      3a    | 12 |  6 |       18       |         16          |  5
+      4a    | 16 |  6 |       22       |         20          |  6
+
+ O resultado da primeira passagem, R7 = 8 / 3 = 2, e' o mesmo do programa de
+ referencia em MIPS do enunciado.
+
+7. LIMITES DESTA VERSAO
+-------------------------------------------------------------------------------
+ - imediato de 3 bits, portanto constantes de 0 a 7 (as do programa sao 2, 3,
+   4 e 6, todas cabem);
+ - 8 registradores enderecaveis, R0 a R7;
+ - os 8 opcodes possiveis estao todos usados; instrucoes novas vao precisar de
+   outra codificacao, o que o enunciado permite nos laboratorios seguintes;
+ - nao ha' desvio condicional, acesso a memoria de dados nem numeros com sinal.

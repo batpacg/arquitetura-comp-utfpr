@@ -1,1 +1,1 @@
-zip -j -r Eq03-RegFile.zip at3/
+zip -j -r Eq06-Calc.zip at6/

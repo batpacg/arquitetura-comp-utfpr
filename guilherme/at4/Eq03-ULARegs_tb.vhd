@@ -15,149 +15,149 @@ end entity;
 architecture Test of ULARegs_tb is
   component ULARegs is
     port(
-      inECONST : in std_logic;                     -- Enable Constant. Para o MUX.
-      inCONST  : in std_logic_vector(19 downto 0);
+      inConstE : in std_logic;                     -- Enable Constant. Para o MUX.
+      inConst  : in std_logic_vector(19 downto 0);
       -- RegFile
-      inA1     : in std_logic_vector(3 downto 0);
-      inA2     : in std_logic_vector(3 downto 0);
-      inA3     : in std_logic_vector(3 downto 0);
-      inWE3    : in std_logic;
-      inCLK    : in std_logic;
-      inRST    : in std_logic;
-      outRD1   : out std_logic_vector(19 downto 0);
-      outRD2   : out std_logic_vector(19 downto 0);
+      inRegASel : in std_logic_vector(3 downto 0);
+      inRegBSel : in std_logic_vector(3 downto 0);
+      inRegWSel : in std_logic_vector(3 downto 0);
+      inRegWE   : in std_logic;
+      inClk     : in std_logic;
+      inRst     : in std_logic;
+      outRegAVal    : out std_logic_vector(19 downto 0);
+      outRegBVal    : out std_logic_vector(19 downto 0);
       -- Ula
       inOP     : in std_logic_vector(1 downto 0);
-      outFLAGS : out std_logic_vector(1 downto 0)
+      outFlags : out std_logic_vector(1 downto 0)
     );
   end component;
-  signal s_inECONST : std_logic;
-  signal s_inCONST  : std_logic_vector(19 downto 0);
-  signal s_inA1     : std_logic_vector(3 downto 0);
-  signal s_inA2     : std_logic_vector(3 downto 0);
-  signal s_inA3     : std_logic_vector(3 downto 0);
-  signal s_inWE3    : std_logic;
-  signal s_inCLK    : std_logic;
-  signal s_inRST    : std_logic;
-  signal s_inOP     : std_logic_vector(1 downto 0);
-  signal s_outRD1   : std_logic_vector(19 downto 0);
-  signal s_outRD2   : std_logic_vector(19 downto 0);
-  signal s_outFLAGS : std_logic_vector(1 downto 0);
+  signal sigConstE : std_logic;
+  signal sigConst  : std_logic_vector(19 downto 0);
+  signal sigRegASel     : std_logic_vector(3 downto 0);
+  signal sigRegBSel     : std_logic_vector(3 downto 0);
+  signal sigRegOSel     : std_logic_vector(3 downto 0);
+  signal sigRegOWE    : std_logic;
+  signal sigClk    : std_logic;
+  signal sigRst    : std_logic;
+  signal sigOP     : std_logic_vector(1 downto 0);
+  signal sigRegAVal   : std_logic_vector(19 downto 0);
+  signal sigRegBVal   : std_logic_vector(19 downto 0);
+  signal s_outFlags : std_logic_vector(1 downto 0);
 begin
   UUT : component ULARegs port map(
-      inECONST => s_inECONST,
-      inCONST  => s_inCONST,
+      inConstE => sigConstE,
+      inConst  => sigConst,
       -- RegFile
-      inA1     => s_inA1,
-      inA2     => s_inA2,
-      inA3     => s_inA3,
-      inWE3    => s_inWE3,
-      inCLK    => s_inCLK,
-      inRST    => s_inRST,
-      outRD1   => s_outRD1,
-      outRD2   => s_outRD2,
+      inRegASel  => sigRegASel,
+      inRegBSel  => sigRegBSel,
+      inRegWSel  => sigRegOSel,
+      inRegWE   => sigRegOWE,
+      inClk      => sigClk,
+      inRst      => sigRst,
+      outRegAVal => sigRegAVal,
+      outRegBVal => sigRegBVal,
       -- Ula
-      inOP     => s_inOP,
-      outFLAGS =>s_outFLAGS 
+      inOP     => sigOP,
+      outFlags =>s_outFlags 
   );
   process begin
-    s_inCLK    <= '0';
-    s_inECONST <= '0';
-    s_inCONST  <= (others => '0');
-    s_inA1     <= (others => '0');
-    s_inA2     <= (others => '0');
-    s_inA3     <= (others => '0');
-    s_inWE3    <= '0';
-    s_inOP     <= "00";
+    sigClk    <= '0';
+    sigConstE <= '0';
+    sigConst  <= (others => '0');
+    sigRegASel     <= (others => '0');
+    sigRegBSel     <= (others => '0');
+    sigRegOSel     <= (others => '0');
+    sigRegOWE    <= '0';
+    sigOP     <= "00";
 
-    s_inRST    <= '1';
+    sigRst    <= '1';
 
     wait for 10 ns;
-    s_inCLK    <= '1';
+    sigClk    <= '1';
     wait for 10 ns;
-    s_inCLK    <= '0';
+    sigClk    <= '0';
 
-    s_inRST    <= '0';
+    sigRst    <= '0';
 
     -- -------------------------------------------------------------------------
     -- Inserir RA trucando do Guilherme
 
-    s_inOP     <= "00";
-    s_inA1     <= "0000";
-    s_inA2     <= "1010";
-    s_inA3     <= "1010";
-    s_inWE3    <= '1';
-    s_inECONST <= '1';
-    s_inCONST  <= std_logic_vector(to_unsigned(240, 20));
+    sigOP     <= "00";
+    sigRegASel     <= "0000";
+    sigRegBSel     <= "1010";
+    sigRegOSel     <= "1010";
+    sigRegOWE    <= '1';
+    sigConstE <= '1';
+    sigConst  <= std_logic_vector(to_unsigned(240, 20));
 
     wait for 10 ns;
-    s_inCLK    <= '1';
+    sigClk    <= '1';
     wait for 10 ns;
-    s_inCLK    <= '0';
+    sigClk    <= '0';
 
     -- -------------------------------------------------------------------------
     -- Inserir RA trucando do Ramon
 
-    s_inOP     <= "00";
-    s_inA1     <= "0000";
-    s_inA2     <= "1011";
-    s_inA3     <= "1011";
-    s_inWE3    <= '1';
-    s_inECONST <= '1';
-    s_inCONST  <= std_logic_vector(to_unsigned(202, 20));
+    sigOP     <= "00";
+    sigRegASel     <= "0000";
+    sigRegBSel     <= "1011";
+    sigRegOSel     <= "1011";
+    sigRegOWE    <= '1';
+    sigConstE <= '1';
+    sigConst  <= std_logic_vector(to_unsigned(202, 20));
 
     wait for 10 ns;
-    s_inCLK    <= '1';
+    sigClk    <= '1';
     wait for 10 ns;
-    s_inCLK    <= '0';
+    sigClk    <= '0';
 
     -- -------------------------------------------------------------------------
     -- Multiplicação
 
-    s_inOP     <= "10";
-    s_inA1     <= "1010";
-    s_inA2     <= "1011";
-    s_inA3     <= "1100";
-    s_inWE3    <= '1';
-    s_inECONST <= '0';
-    s_inCONST  <= (others => '0');
+    sigOP     <= "10";
+    sigRegASel     <= "1010";
+    sigRegBSel     <= "1011";
+    sigRegOSel     <= "1100";
+    sigRegOWE    <= '1';
+    sigConstE <= '0';
+    sigConst  <= (others => '0');
 
     wait for 10 ns;
-    s_inCLK    <= '1';
+    sigClk    <= '1';
     wait for 10 ns;
-    s_inCLK    <= '0';
+    sigClk    <= '0';
 
     -- -------------------------------------------------------------------------
     -- Checa 1
 
-    s_inOP     <= "00";
-    s_inA1     <= "1100";
-    s_inA2     <= "1010";
-    s_inA3     <= "0000";
-    s_inWE3    <= '0';
-    s_inECONST <= '0';
-    s_inCONST  <= (others => '0');
+    sigOP     <= "00";
+    sigRegASel     <= "1100";
+    sigRegBSel     <= "1010";
+    sigRegOSel     <= "0000";
+    sigRegOWE    <= '0';
+    sigConstE <= '0';
+    sigConst  <= (others => '0');
 
     wait for 10 ns;
-    s_inCLK    <= '1';
+    sigClk    <= '1';
     wait for 10 ns;
-    s_inCLK    <= '0';
+    sigClk    <= '0';
 
     -- -------------------------------------------------------------------------
     -- Checa 1
 
-    s_inOP     <= "00";
-    s_inA1     <= "1100";
-    s_inA2     <= "1011";
-    s_inA3     <= "0000";
-    s_inWE3    <= '0';
-    s_inECONST <= '0';
-    s_inCONST  <= (others => '0');
+    sigOP     <= "00";
+    sigRegASel     <= "1100";
+    sigRegBSel     <= "1011";
+    sigRegOSel     <= "0000";
+    sigRegOWE    <= '0';
+    sigConstE <= '0';
+    sigConst  <= (others => '0');
 
     wait for 10 ns;
-    s_inCLK    <= '1';
+    sigClk    <= '1';
     wait for 10 ns;
-    s_inCLK    <= '0';
+    sigClk    <= '0';
 
     -- -------------------------------------------------------------------------
 
