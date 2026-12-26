@@ -1,49 +1,106 @@
 [*]
 [*] GTKWave Analyzer v3.3.128 (w)1999-2026 BSI
-[*] Sun Nov 29 18:50:29 2026
+[*] Mon Nov 30 01:59:49 2026
 [*]
 [dumpfile] "/home/batpacg/Git/arquitetura-comp-utfpr/guilherme/at6/Eq03-Calc.ghw"
-[dumpfile_mtime] "Sun Nov 29 18:47:07 2026"
-[dumpfile_size] 3575
+[dumpfile_mtime] "Mon Nov 30 01:57:45 2026"
+[dumpfile_size] 16003
 [savefile] "/home/batpacg/Git/arquitetura-comp-utfpr/guilherme/at6/Eq03-Calc.gtkw"
 [timestart] 0
 [size] 1694 987
-[pos] -5 -2
-*-27.992672 200000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[pos] -1 -1
+*-27.116596 170200000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] top.
 [treeopen] top.calc_tb.
 [treeopen] top.calc_tb.uut.
+[treeopen] top.calc_tb.uut.controlunit0.
+[treeopen] top.calc_tb.uut.regfile0.genregs[4].reg.
+[treeopen] top.calc_tb.uut.regfile0.outregs.
 [sst_width] 254
-[signals_width] 270
+[signals_width] 168
 [sst_expanded] 1
-[sst_vpaned_height] 286
+[sst_vpaned_height] 281
 @200
 -Input
 @28
 [color] 3
-top.calc_tb.uut.inclk
++{Clock} top.calc_tb.uut.inclk
 [color] 3
-top.calc_tb.uut.inrst
++{Reset} top.calc_tb.uut.inrst
 @200
 -
--State
+-ControlUnit
 @28
 [color] 5
-top.calc_tb.uut.sigdojmp
++{Pular?} top.calc_tb.uut.sigdojmp
 @100000028
 [color] 5
-top.calc_tb.uut.sigdoinc
++{NãoPular?} top.calc_tb.uut.sigdoinc
 @28
 [color] 5
-top.calc_tb.uut.outstate
++{Estado} top.calc_tb.uut.outstate
+@22
+[color] 5
++{RegASel} #{top.calc_tb.uut.controlunit0.outregasel[3:0]} top.calc_tb.uut.controlunit0.outregasel[3] top.calc_tb.uut.controlunit0.outregasel[2] top.calc_tb.uut.controlunit0.outregasel[1] top.calc_tb.uut.controlunit0.outregasel[0]
+[color] 5
++{RegBSel} #{top.calc_tb.uut.controlunit0.outregbsel[3:0]} top.calc_tb.uut.controlunit0.outregbsel[3] top.calc_tb.uut.controlunit0.outregbsel[2] top.calc_tb.uut.controlunit0.outregbsel[1] top.calc_tb.uut.controlunit0.outregbsel[0]
+@24
+[color] 5
++{RegWSel} #{top.calc_tb.uut.sigregwsel[3:0]} top.calc_tb.uut.sigregwsel[3] top.calc_tb.uut.sigregwsel[2] top.calc_tb.uut.sigregwsel[1] top.calc_tb.uut.sigregwsel[0]
+@c00420
+[color] 5
++{RegWVal} #{top.calc_tb.uut.sigregwval[19:0]} top.calc_tb.uut.sigregwval[19] top.calc_tb.uut.sigregwval[18] top.calc_tb.uut.sigregwval[17] top.calc_tb.uut.sigregwval[16] top.calc_tb.uut.sigregwval[15] top.calc_tb.uut.sigregwval[14] top.calc_tb.uut.sigregwval[13] top.calc_tb.uut.sigregwval[12] top.calc_tb.uut.sigregwval[11] top.calc_tb.uut.sigregwval[10] top.calc_tb.uut.sigregwval[9] top.calc_tb.uut.sigregwval[8] top.calc_tb.uut.sigregwval[7] top.calc_tb.uut.sigregwval[6] top.calc_tb.uut.sigregwval[5] top.calc_tb.uut.sigregwval[4] top.calc_tb.uut.sigregwval[3] top.calc_tb.uut.sigregwval[2] top.calc_tb.uut.sigregwval[1] top.calc_tb.uut.sigregwval[0]
+@28
+top.calc_tb.uut.sigregwval[19]
+top.calc_tb.uut.sigregwval[18]
+top.calc_tb.uut.sigregwval[17]
+top.calc_tb.uut.sigregwval[16]
+top.calc_tb.uut.sigregwval[15]
+top.calc_tb.uut.sigregwval[14]
+top.calc_tb.uut.sigregwval[13]
+top.calc_tb.uut.sigregwval[12]
+top.calc_tb.uut.sigregwval[11]
+top.calc_tb.uut.sigregwval[10]
+top.calc_tb.uut.sigregwval[9]
+top.calc_tb.uut.sigregwval[8]
+top.calc_tb.uut.sigregwval[7]
+top.calc_tb.uut.sigregwval[6]
+top.calc_tb.uut.sigregwval[5]
+top.calc_tb.uut.sigregwval[4]
+top.calc_tb.uut.sigregwval[3]
+top.calc_tb.uut.sigregwval[2]
+top.calc_tb.uut.sigregwval[1]
+top.calc_tb.uut.sigregwval[0]
+@1401200
+-group_end
+@420
+[color] 5
++{Constante} #{top.calc_tb.uut.controlunit0.outconst[19:0]} top.calc_tb.uut.controlunit0.outconst[19] top.calc_tb.uut.controlunit0.outconst[18] top.calc_tb.uut.controlunit0.outconst[17] top.calc_tb.uut.controlunit0.outconst[16] top.calc_tb.uut.controlunit0.outconst[15] top.calc_tb.uut.controlunit0.outconst[14] top.calc_tb.uut.controlunit0.outconst[13] top.calc_tb.uut.controlunit0.outconst[12] top.calc_tb.uut.controlunit0.outconst[11] top.calc_tb.uut.controlunit0.outconst[10] top.calc_tb.uut.controlunit0.outconst[9] top.calc_tb.uut.controlunit0.outconst[8] top.calc_tb.uut.controlunit0.outconst[7] top.calc_tb.uut.controlunit0.outconst[6] top.calc_tb.uut.controlunit0.outconst[5] top.calc_tb.uut.controlunit0.outconst[4] top.calc_tb.uut.controlunit0.outconst[3] top.calc_tb.uut.controlunit0.outconst[2] top.calc_tb.uut.controlunit0.outconst[1] top.calc_tb.uut.controlunit0.outconst[0]
+@28
+[color] 5
++{Load?} top.calc_tb.uut.controlunit0.outconstloade
+[color] 5
++{Math?} top.calc_tb.uut.controlunit0.outconstmathe
 @200
 -
--Output
+-ProgramCounter
 @24
 [color] 7
-#{top.calc_tb.sigaddr[7:0]} top.calc_tb.sigaddr[7] top.calc_tb.sigaddr[6] top.calc_tb.sigaddr[5] top.calc_tb.sigaddr[4] top.calc_tb.sigaddr[3] top.calc_tb.sigaddr[2] top.calc_tb.sigaddr[1] top.calc_tb.sigaddr[0]
-@23
++{Endereço} #{top.calc_tb.sigaddr[7:0]} top.calc_tb.sigaddr[6] top.calc_tb.sigaddr[5] top.calc_tb.sigaddr[4] top.calc_tb.sigaddr[3] top.calc_tb.sigaddr[2] top.calc_tb.sigaddr[1] top.calc_tb.sigaddr[0]
+@22
 [color] 7
-#{top.calc_tb.siginst[19:0]} top.calc_tb.siginst[19] top.calc_tb.siginst[18] top.calc_tb.siginst[17] top.calc_tb.siginst[16] top.calc_tb.siginst[15] top.calc_tb.siginst[14] top.calc_tb.siginst[13] top.calc_tb.siginst[12] top.calc_tb.siginst[11] top.calc_tb.siginst[10] top.calc_tb.siginst[9] top.calc_tb.siginst[8] top.calc_tb.siginst[7] top.calc_tb.siginst[6] top.calc_tb.siginst[5] top.calc_tb.siginst[4] top.calc_tb.siginst[3] top.calc_tb.siginst[2] top.calc_tb.siginst[1] top.calc_tb.siginst[0]
++{Instrução} #{top.calc_tb.siginst[19:0]} top.calc_tb.siginst[19] top.calc_tb.siginst[18] top.calc_tb.siginst[17] top.calc_tb.siginst[16] top.calc_tb.siginst[15] top.calc_tb.siginst[14] top.calc_tb.siginst[13] top.calc_tb.siginst[12] top.calc_tb.siginst[11] top.calc_tb.siginst[10] top.calc_tb.siginst[9] top.calc_tb.siginst[8] top.calc_tb.siginst[7] top.calc_tb.siginst[6] top.calc_tb.siginst[5] top.calc_tb.siginst[4] top.calc_tb.siginst[3] top.calc_tb.siginst[2] top.calc_tb.siginst[1] top.calc_tb.siginst[0]
+@200
+-
+-RegFile
+@420
++{Reg0} #{top.calc_tb.uut.regfile0.outregs[0][19:0]} top.calc_tb.uut.regfile0.outregs[0][19] top.calc_tb.uut.regfile0.outregs[0][18] top.calc_tb.uut.regfile0.outregs[0][17] top.calc_tb.uut.regfile0.outregs[0][16] top.calc_tb.uut.regfile0.outregs[0][15] top.calc_tb.uut.regfile0.outregs[0][14] top.calc_tb.uut.regfile0.outregs[0][13] top.calc_tb.uut.regfile0.outregs[0][12] top.calc_tb.uut.regfile0.outregs[0][11] top.calc_tb.uut.regfile0.outregs[0][10] top.calc_tb.uut.regfile0.outregs[0][9] top.calc_tb.uut.regfile0.outregs[0][8] top.calc_tb.uut.regfile0.outregs[0][7] top.calc_tb.uut.regfile0.outregs[0][6] top.calc_tb.uut.regfile0.outregs[0][5] top.calc_tb.uut.regfile0.outregs[0][4] top.calc_tb.uut.regfile0.outregs[0][3] top.calc_tb.uut.regfile0.outregs[0][2] top.calc_tb.uut.regfile0.outregs[0][1] top.calc_tb.uut.regfile0.outregs[0][0]
++{Reg1} #{top.calc_tb.uut.regfile0.outregs[1][19:0]} top.calc_tb.uut.regfile0.outregs[1][19] top.calc_tb.uut.regfile0.outregs[1][18] top.calc_tb.uut.regfile0.outregs[1][17] top.calc_tb.uut.regfile0.outregs[1][16] top.calc_tb.uut.regfile0.outregs[1][15] top.calc_tb.uut.regfile0.outregs[1][14] top.calc_tb.uut.regfile0.outregs[1][13] top.calc_tb.uut.regfile0.outregs[1][12] top.calc_tb.uut.regfile0.outregs[1][11] top.calc_tb.uut.regfile0.outregs[1][10] top.calc_tb.uut.regfile0.outregs[1][9] top.calc_tb.uut.regfile0.outregs[1][8] top.calc_tb.uut.regfile0.outregs[1][7] top.calc_tb.uut.regfile0.outregs[1][6] top.calc_tb.uut.regfile0.outregs[1][5] top.calc_tb.uut.regfile0.outregs[1][4] top.calc_tb.uut.regfile0.outregs[1][3] top.calc_tb.uut.regfile0.outregs[1][2] top.calc_tb.uut.regfile0.outregs[1][1] top.calc_tb.uut.regfile0.outregs[1][0]
++{Reg2} #{top.calc_tb.uut.regfile0.outregs[2][19:0]} top.calc_tb.uut.regfile0.outregs[2][19] top.calc_tb.uut.regfile0.outregs[2][18] top.calc_tb.uut.regfile0.outregs[2][17] top.calc_tb.uut.regfile0.outregs[2][16] top.calc_tb.uut.regfile0.outregs[2][15] top.calc_tb.uut.regfile0.outregs[2][14] top.calc_tb.uut.regfile0.outregs[2][13] top.calc_tb.uut.regfile0.outregs[2][12] top.calc_tb.uut.regfile0.outregs[2][11] top.calc_tb.uut.regfile0.outregs[2][10] top.calc_tb.uut.regfile0.outregs[2][9] top.calc_tb.uut.regfile0.outregs[2][8] top.calc_tb.uut.regfile0.outregs[2][7] top.calc_tb.uut.regfile0.outregs[2][6] top.calc_tb.uut.regfile0.outregs[2][5] top.calc_tb.uut.regfile0.outregs[2][4] top.calc_tb.uut.regfile0.outregs[2][3] top.calc_tb.uut.regfile0.outregs[2][2] top.calc_tb.uut.regfile0.outregs[2][1] top.calc_tb.uut.regfile0.outregs[2][0]
++{Reg3} #{top.calc_tb.uut.regfile0.outregs[3][19:0]} top.calc_tb.uut.regfile0.outregs[3][19] top.calc_tb.uut.regfile0.outregs[3][18] top.calc_tb.uut.regfile0.outregs[3][17] top.calc_tb.uut.regfile0.outregs[3][16] top.calc_tb.uut.regfile0.outregs[3][15] top.calc_tb.uut.regfile0.outregs[3][14] top.calc_tb.uut.regfile0.outregs[3][13] top.calc_tb.uut.regfile0.outregs[3][12] top.calc_tb.uut.regfile0.outregs[3][11] top.calc_tb.uut.regfile0.outregs[3][10] top.calc_tb.uut.regfile0.outregs[3][9] top.calc_tb.uut.regfile0.outregs[3][8] top.calc_tb.uut.regfile0.outregs[3][7] top.calc_tb.uut.regfile0.outregs[3][6] top.calc_tb.uut.regfile0.outregs[3][5] top.calc_tb.uut.regfile0.outregs[3][4] top.calc_tb.uut.regfile0.outregs[3][3] top.calc_tb.uut.regfile0.outregs[3][2] top.calc_tb.uut.regfile0.outregs[3][1] top.calc_tb.uut.regfile0.outregs[3][0]
++{Reg4} #{top.calc_tb.uut.regfile0.outregs[4][19:0]} top.calc_tb.uut.regfile0.outregs[4][19] top.calc_tb.uut.regfile0.outregs[4][18] top.calc_tb.uut.regfile0.outregs[4][17] top.calc_tb.uut.regfile0.outregs[4][16] top.calc_tb.uut.regfile0.outregs[4][15] top.calc_tb.uut.regfile0.outregs[4][14] top.calc_tb.uut.regfile0.outregs[4][13] top.calc_tb.uut.regfile0.outregs[4][12] top.calc_tb.uut.regfile0.outregs[4][11] top.calc_tb.uut.regfile0.outregs[4][10] top.calc_tb.uut.regfile0.outregs[4][9] top.calc_tb.uut.regfile0.outregs[4][8] top.calc_tb.uut.regfile0.outregs[4][7] top.calc_tb.uut.regfile0.outregs[4][6] top.calc_tb.uut.regfile0.outregs[4][5] top.calc_tb.uut.regfile0.outregs[4][4] top.calc_tb.uut.regfile0.outregs[4][3] top.calc_tb.uut.regfile0.outregs[4][2] top.calc_tb.uut.regfile0.outregs[4][1] top.calc_tb.uut.regfile0.outregs[4][0]
++{Reg5} #{top.calc_tb.uut.regfile0.outregs[5][19:0]} top.calc_tb.uut.regfile0.outregs[5][19] top.calc_tb.uut.regfile0.outregs[5][18] top.calc_tb.uut.regfile0.outregs[5][17] top.calc_tb.uut.regfile0.outregs[5][16] top.calc_tb.uut.regfile0.outregs[5][15] top.calc_tb.uut.regfile0.outregs[5][14] top.calc_tb.uut.regfile0.outregs[5][13] top.calc_tb.uut.regfile0.outregs[5][12] top.calc_tb.uut.regfile0.outregs[5][11] top.calc_tb.uut.regfile0.outregs[5][10] top.calc_tb.uut.regfile0.outregs[5][9] top.calc_tb.uut.regfile0.outregs[5][8] top.calc_tb.uut.regfile0.outregs[5][7] top.calc_tb.uut.regfile0.outregs[5][6] top.calc_tb.uut.regfile0.outregs[5][5] top.calc_tb.uut.regfile0.outregs[5][4] top.calc_tb.uut.regfile0.outregs[5][3] top.calc_tb.uut.regfile0.outregs[5][2] top.calc_tb.uut.regfile0.outregs[5][1] top.calc_tb.uut.regfile0.outregs[5][0]
++{Reg6} #{top.calc_tb.uut.regfile0.outregs[6][19:0]} top.calc_tb.uut.regfile0.outregs[6][19] top.calc_tb.uut.regfile0.outregs[6][18] top.calc_tb.uut.regfile0.outregs[6][17] top.calc_tb.uut.regfile0.outregs[6][16] top.calc_tb.uut.regfile0.outregs[6][15] top.calc_tb.uut.regfile0.outregs[6][14] top.calc_tb.uut.regfile0.outregs[6][13] top.calc_tb.uut.regfile0.outregs[6][12] top.calc_tb.uut.regfile0.outregs[6][11] top.calc_tb.uut.regfile0.outregs[6][10] top.calc_tb.uut.regfile0.outregs[6][9] top.calc_tb.uut.regfile0.outregs[6][8] top.calc_tb.uut.regfile0.outregs[6][7] top.calc_tb.uut.regfile0.outregs[6][6] top.calc_tb.uut.regfile0.outregs[6][5] top.calc_tb.uut.regfile0.outregs[6][4] top.calc_tb.uut.regfile0.outregs[6][3] top.calc_tb.uut.regfile0.outregs[6][2] top.calc_tb.uut.regfile0.outregs[6][1] top.calc_tb.uut.regfile0.outregs[6][0]
++{Reg7} #{top.calc_tb.uut.regfile0.outregs[7][19:0]} top.calc_tb.uut.regfile0.outregs[7][19] top.calc_tb.uut.regfile0.outregs[7][18] top.calc_tb.uut.regfile0.outregs[7][17] top.calc_tb.uut.regfile0.outregs[7][16] top.calc_tb.uut.regfile0.outregs[7][15] top.calc_tb.uut.regfile0.outregs[7][14] top.calc_tb.uut.regfile0.outregs[7][13] top.calc_tb.uut.regfile0.outregs[7][12] top.calc_tb.uut.regfile0.outregs[7][11] top.calc_tb.uut.regfile0.outregs[7][10] top.calc_tb.uut.regfile0.outregs[7][9] top.calc_tb.uut.regfile0.outregs[7][8] top.calc_tb.uut.regfile0.outregs[7][7] top.calc_tb.uut.regfile0.outregs[7][6] top.calc_tb.uut.regfile0.outregs[7][5] top.calc_tb.uut.regfile0.outregs[7][4] top.calc_tb.uut.regfile0.outregs[7][3] top.calc_tb.uut.regfile0.outregs[7][2] top.calc_tb.uut.regfile0.outregs[7][1] top.calc_tb.uut.regfile0.outregs[7][0]
 [pattern_trace] 1
 [pattern_trace] 0

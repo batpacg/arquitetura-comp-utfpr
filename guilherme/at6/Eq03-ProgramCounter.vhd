@@ -12,6 +12,7 @@ entity ProgramCounter is
   port(
     inClk     : in  std_logic;
     inRst     : in  std_logic;
+    -- Assume-se que esse endereço é relativo.
     inJmpAddr : in  std_logic_vector(6 downto 0);
     inDoInc   : in  std_logic;
     inDoJmp   : in  std_logic;
@@ -20,7 +21,7 @@ entity ProgramCounter is
 end entity;
 
 architecture Arch of ProgramCounter is
-  signal sigAddr : unsigned(6 downto 0);
+  signal sigAddr : signed(6 downto 0);
 begin
 
   process(inClk, inRst) is
@@ -29,7 +30,7 @@ begin
       sigAddr <= (others => '0');
     elsif rising_edge(inClk) then
       if inDoJmp = '1' then
-        sigAddr <= unsigned(inJmpAddr);
+        sigAddr <= sigAddr + signed(inJmpAddr);
       elsif inDoInc = '1' then
         sigAddr <= sigAddr + 1;
       end if;

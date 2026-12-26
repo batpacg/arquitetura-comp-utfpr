@@ -22,14 +22,15 @@ architecture Arch of Rom is
   constant MEMORY : memory_t := (
     --    Endereço          | Instrução     | Comentário
     --    --------          | ---------     | ----------
-    0      => x"00000",  -- | MOV R4,4      | Carrega R4 com o valor 4
-    1      => x"00000",  -- | MOV R5,6      | Carrega R5 com 6
-    2      => x"00000",  -- | ADD R6,R5,R4  | Soma R4 com R5 e guarda em R6
-    3      => x"00140",  -- | SUB R6,R6,2   | Subtrai 2 de R6
-    4      => x"00140",  -- | B   end15     | Salta para o endereço 15
-    15     => x"00000",  -- | MOV R4,R6     | Copia R6 para R4
-    16     => x"00000",  -- | DIV R7,R6,3   | Calcula a divisão e R6 por 3 e guarda em R7
-    17     => x"00000",  -- | B   end3      | Salta para a terceira instrução (2=>...)
+    0      => x"02404",  -- | MOV R4,4      | Carrega R4 com o valor 4
+    1      => x"02506",  -- | MOV R5,6      | Carrega R5 com 6
+    2      => x"0192E",  -- | ADD R6,R5,R4  | Soma R4 com R5 e guarda em R6
+    3      => x"01EB6",  -- | SUB R6,R6,2   | Subtrai 2 de R6
+    4      => x"0E00B",  -- | B   end15     | Salta para o endereço 15, 11 para frente
+    15     => x"00034",  -- | MOV R4,R6     | Copia R6 para R4
+    16     => x"02703",  -- | MOV R7,3      | Copia R6 para R4
+    17     => x"04337",  -- | DIV R7,R6,3   | Calcula a divisão e R6 por 3 e guarda em R7
+    18     => x"0E7F0",  -- | B   end3      | Salta para a terceira instrução (2=>...), 16 para trás
     others => x"00000"
   );
 begin

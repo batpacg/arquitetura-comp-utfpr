@@ -20,7 +20,8 @@ entity RegFile is
     inClk      : in  std_logic;
     inRst      : in  std_logic;
     outRegAVal : out std_logic_vector(19 downto 0);
-    outRegBVal : out std_logic_vector(19 downto 0)
+    outRegBVal : out std_logic_vector(19 downto 0);
+    outRegs    : out logic_vector_vector(15 downto 0)
   );
 end entity;
 
@@ -59,7 +60,7 @@ begin
   sigAnd16 <= sigDec16 and (15 downto 0 => inRegWE);
 
   sigR16(0) <= (others => '0');
-  GenRegs : for idx in 1 to 15 generate
+  GenRegs : for idx in 0 to 15 generate
     Reg : Reg20 port map(
       inVal  => inRegWVal,
       inClk  => inCLK,
@@ -79,4 +80,6 @@ begin
     inS  => inRegBSel,
     outX => outRegBVal
   );
+
+  outRegs <= sigR16;
 end Arch;

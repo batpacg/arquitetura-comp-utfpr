@@ -29,7 +29,7 @@ begin
   sigR  <= (sigA + sigB)          when inOp = "00" else
           (sigA - sigB)           when inOp = "01" else
           resize(sigA * sigB, 20) when inOp = "10" else
-          sigA / sigB             when inOp = "11" else (others => '0');
+          sigA / sigB             when inOp = "11" and sigB /= 0 else (others => '0');
   outR  <= std_logic_vector(sigR);
   outZ  <= '1' when sigR = 0 else '0';
   outLT <= '1' when inA < inB else '0';

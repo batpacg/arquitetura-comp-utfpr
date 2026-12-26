@@ -7,6 +7,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
+use work.types.all;
 
 -- = Declaração Principal ======================================================
 
@@ -16,7 +17,7 @@ entity Calc is
     inRst    : in  std_logic;
     outAddr  : out std_logic_vector(6  downto 0);
     outInst  : out std_logic_vector(19 downto 0);
-    outState : out std_logic
+    outState : out std_logic;
     outRegAVal : out std_logic_vector(19 downto 0);
     outRegBVal : out std_logic_vector(19 downto 0)
   );
@@ -50,8 +51,8 @@ architecture Arch of Calc is
       inClk    : in  std_logic;
       inRst    : in  std_logic;
       inInst   : in  std_logic_vector(19 downto 0);
-      outState : out std_logic
-      --
+      outState : out std_logic;
+      -- ProgramCounter
       outDoInc : out std_logic;
       outDoJmp : out std_logic;
       outJmpAddr : out std_logic_vector(6 downto 0);
@@ -61,7 +62,9 @@ architecture Arch of Calc is
       outRegWSel : out std_logic_vector(3 downto 0);
       -- Para controlar a saída da Ula
       outConst : out std_logic_vector(19 downto 0);
-      outConstE : out std_logic;
+      outConstLoadE : out std_logic;
+      outConstMathE : out std_logic;
+      outUlaOp : out std_logic_vector(1 downto 0)
     );
   end component;
 
@@ -86,7 +89,8 @@ architecture Arch of Calc is
       inClk      : in  std_logic;
       inRst      : in  std_logic;
       outRegAVal : out std_logic_vector(19 downto 0);
-      outRegBVal : out std_logic_vector(19 downto 0)
+      outRegBVal : out std_logic_vector(19 downto 0);
+      outRegs    : out logic_vector_vector(15 downto 0)
     );
   end component;
 
@@ -107,8 +111,7 @@ architecture Arch of Calc is
   signal sigDoInc : std_logic;
   signal sigDoJmp : std_logic;
   signal sigJmpAddr : std_logic_vector(6 downto 0);
-  signal sigConst : std_logic_vector(19 downto 0);
-  signal sigConstE : std_logic;
+  signal sigUlaOp : std_logic_vector(1 downto 0);
 
   -- RegFile
   signal sigRegASel : std_logic_vector(3  downto 0);
@@ -118,11 +121,18 @@ architecture Arch of Calc is
   signal sigRegWVal : std_logic_vector(19 downto 0);
 
   -- Ula
-  signal sigUlaOp : std_logic_vector(1 downto 0);
   signal sigUlaA : std_logic_vector(19 downto 0);
   signal sigUlaB : std_logic_vector(19 downto 0);
+  signal sigUlaBMux : std_logic_vector(19 downto 0);
   signal sigUlaR : std_logic_vector(19 downto 0);
   signal sigUlaFlags : std_logic_vector(1 downto 0);
+
+  -- Adoto dois mux para lidar com a falta de um registrador 0.
+  -- Um deles é o mesmo do MIPS que ficava na entrada da Ula.
+  -- O novo é usado na saída da Ula para carregar uma constante.
+  signal sigConst : std_logic_vector(19 downto 0);
+  signal sigConstLoadE : std_logic;
+  signal sigConstMathE : std_logic;
 
 begin
 
@@ -133,7 +143,7 @@ begin
     inClk    => inClk,
     inRst    => inRst,
     inInst   => sigInst,
-    outState => outState
+    outState => outState,
     -- Para controlar o ProgramCounter
     outDoInc => sigDoInc,
     outDoJmp => sigDoJmp,
@@ -144,8 +154,13 @@ begin
     outRegWSel => sigRegWSel,
     -- Para controlar a saída da Ula
     outConst => sigConst,
-    outConstE => sigConstE,
+    outConstLoadE => sigConstLoadE,
+    outConstMathE => sigConstMathE,
+    outUlaOp => sigUlaOp
   );
+  -- Talvez devesse ser algo mais rebuscado, mas, pelo o que notei, se não
+  -- estamos pulando, estamos escrevendo algo sempre.
+  sigRegWE <= sigDoInc;
   -- ...........................................................................
 
   -- ... ProgramCounter e Rom ..................................................
@@ -175,11 +190,17 @@ begin
     outZ  => sigUlaFlags(0),
     outLT => sigUlaFlags(1)
   );
-  MuxConst : Mux2 port map(
-    inA  => sigConst,
-    inB  => sigUlaR,
-    inS  => sigConstE,
+  MuxConstLoad : Mux2 port map(
+    inA  => sigUlaR,
+    inB  => sigConst,
+    inS  => sigConstLoadE,
     outX => sigRegWVal
+  );
+  MuxConstMath : Mux2 port map(
+    inA  => sigUlaBMux,
+    inB  => sigConst,
+    inS  => sigConstMathE,
+    outX => sigUlaB
   );
   RegFile0 : RegFile port map(
     inRegASel  => sigRegASel,
@@ -189,8 +210,8 @@ begin
     inRegWE    => sigRegWE,
     inClk      => inClk,
     inRst      => inRst,
-    outRegAVal => outRegAVal,
-    outRegBVal => outRegBVal
+    outRegAVal => sigUlaA,
+    outRegBVal => sigUlaBMux
   );
   -- ...........................................................................
 
